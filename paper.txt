@@ -1,0 +1,1953 @@
+AIRR.SCIENCE · ARR-2026-2KDX6T0J7Y9348TM v2 [Quantum Physics] 2026-12-11
+
+Petz Recoverability Versus Wilson-Loop Diagnostics in
+(2 + 1)D Z2 Lattice Gauge Theory: Exact Plaquette
+Duality, Universal Loop-Algebra Obstructions, and
+Formally Verified Bounds
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+
+December 11, 2026
+
+(Version 2 of ARR-2026-2KDX6T0J7Y9348TM)
+
+Abstract
+We present a complete, self-contained analytical, formally verified, and exact-diagonalization
+(ED) reconstruction of ARR-2026-2KDX6T0J7Y9348TM (v2), resolving the prescription sensitivity
+and confinement-versus-gap degeneracy left open by the preliminary small-lattice P
+benchmark.
+For P
+the (2 + 1)D Wegner–Kogut–Susskind Z2 lattice gauge theory H(g) = −g ℓ∈E Xℓ −
+g −1 p∈P Bp on finite planar open lattices Lx ×Ly , we first establish the exact unitary plaquette
+∼
+duality H(g) H
+= Hdual (g) onto an unconstrained |P |-qubit transverse-field Ising model
+phys
+P
+with boundary longitudinal pinning bp (dim Hphys = 2Lx Ly , p bp = 2(Lx + Ly )), verified to
+10−13 against full 4096-dimensional link-space ED on 2×2. Second, via exact rational Rayleigh–
+Schrödinger perturbation theory on 2 × 2, we derive closed-form strong-coupling (u = g −2 )
+and weak-coupling (v = g 2 ) expansions for ground energy, Wilson loops, and the Creutz ratio:
+2369 −4
+χ(2, 2) = 2 ln g +ln(14/5)+ 53760
+g +O(g −8 ) as g → ∞ and χ(2, 2) = 74 g 4 +4g 6 + 12 g 8 +O(g 10 )
+as g → 0. Because the spectral gap satisfies ∆(g) ∼ 2/g (g → 0) and ∆(g) ∼ 8g (g → ∞),
+∆(g)−1 is unimodal while χ(2, 2)−1 is strictly monotone; extending the coupling sweep from
+the v1 window g ∈ [0.5, 2.5] to g ∈ [0.05, 2.5] breaks the v1 Spearman ρ = +1 lock completely.
+Third, we prove a sharp prescription dichotomy: in the gauge-invariant dual-plaquette basis,
+Petz recovery error vanishes at both g → 0 and g → ∞ and tracks ∆(g)−1 (ρ = +0.943 vs.
+ρ = +0.439 with χ−1 ); in the link-space extended Hilbert space (EHS) on 2 × 2, oppositecorner plaquettes share the central vertex vc , inducing a 4-level GHZ Gauss-law artifact with
+IEHS → 2 ln 2, FEHS → 1/2, and EEHS → ln 2 as g → 0 (reproducing v1’s 0.37 at g = 0.5 vs.
+0.0012 in the dual basis), whereas vertex-disjoint opposite corners on 3 × 2 decouple identically
+at g = 0 (FEHS → 1). Fourth, on the gauge-invariant Haag-duality-violating closed-loop
+algebra Minv
+Γ = ⟨{Xℓ }ℓ∈Γ , WΓ ⟩ for any closed loop Γ = A ⊔ B ⊔ C (A, C ̸= ∅) on any finite
+lattice, we prove the unconditional universal recovery bound
+s
+p
+
+1 + 1 − ⟨WΓ ⟩2
+F ρMinv
+, (IA ⊗ R)(ρMinv
+) ≤
+,
+AB
+Γ
+2
+!
+p
+2
+1
++
+1
+−
+⟨W
+⟩
+1
+⟨WΓ ⟩2
+Γ
+alg
+Erec
+(Γ) ≥ − ln
+≥
+2
+2
+8
+for every gauge-invariant CPTP recovery map R : Minv
+→ Minv
+B
+BC , alongside the exact
+decomposition Ialg (A : C|B) = Icl (XA : XC |XB ) + ∆Scoh (Γ) with ∆Scoh (Γ) ≥ ln 2 − h2 (1 +
+√
+
+|⟨WΓ ⟩|)/2 . Both bounds saturate simultaneously at g → 0 (F = 1/ 2, Ialg = ln 2) on 2 × 2
+outer and 3 × 3 bulk rings, achieving full-window Spearman ρ = +1.000 with χ(2, 2)−1 vs.
+ρ = +0.139 with ∆−1 , and separating equal-perimeter areas (3 × 1 vs. 2 × 2 at P = 8; 4 × 1 vs.
+3 × 2 at P = 10) at fixed coupling on 4 × 3 (dim Hphys = 4096). Fifth, on the 2 × 2 periodic
+torus T2 , we prove exact Kramers–Wannier spectral self-duality HT2 (g) ∼ HT2 (1/(2g)) with
+closed-form characteristic polynomial λ4 (λ4 − (64g 2 + 16g −2 )λ2 + 512) and exact gap minimum
+
+1
+
+p
+√
+√
+∆min = 64 − 32 2 at gc = 1/ 2. All 45 algebraic, combinatorial, and rational theorem
+cores are formally verified in standalone zero-Mathlib Lean 4.36.0 (-DwarningAsError=true, 0
+sorry, axioms strictly within [propext, Classical.choice, Quot.sound]), paired with an
+AST-audited zero-float Python/SymPy suite (5/5 suites, 6/6 pytest -W error) and segregated
+reproducible ED scripts in public MIT repository https://github.com/lluiseriksson/z
+2-lgt-petz-vs-wilson-v2.
+
+Contents
+1 Introduction and Audit of Version 1
+
+2
+
+2 Model, Exact Plaquette Duality, and D4 Reduction
+
+3
+
+3 Exact Perturbation Expansions, Creutz Area Law, and Gap Decoupling
+
+5
+
+4 Shared-Vertex Gauss-Law Artifact and Prescription Dichotomy
+
+7
+
+5 Universal Sharp Wilson-Loop Lower Bound on Loop-Algebra Petz Recovery
+
+8
+
+6 Exact Periodic-Torus T2 Kramers–Wannier Self-Duality
+
+12
+
+7 Reproducible Finite-Lattice ED Benchmarks
+12
+7.1 Full-Window Decoupling on 2 × 2, 3 × 2, and 3 × 3 . . . . . . . . . . . . . . . . . . 13
+7.2 Fixed-Coupling Equal-Perimeter Geometry Separation on 4 × 3 . . . . . . . . . . . 13
+8 Formal Verification in Lean 4.36.0 and Zero-Float Python
+
+14
+
+9 Scope, Limitations, and Version-1-to-Version-2 Audit Ledger
+
+15
+
+1
+
+Introduction and Audit of Version 1
+
+Whether quantum Markov recoverability—quantified by conditional mutual information (CMI)
+I(A : C|B) and Petz recovery fidelity F (ρABC , PB→BC (ρAB )) [15, 9, 11]—provides a reliable
+diagnostic of confinement in lattice gauge theories is a subtle structural question [13, 16, 4, 2].
+Unlike unconstrained spin chains, a lattice gauge theory enforces local Gauss-law constraints
+Gv = +1 at every vertex v, preventing a naive tensor-product factorization of the physical Hilbert
+space Hphys across link regions and introducing both center-choice dependence [2] and topological
+obstructions tied to Haag-duality violation on non-simply-connected regions [14, 12, 1].
+Version 1 of this record (ARR-2026-2KDX6T0J7Y9348TM, historical January–August 2026 smalllattice benchmark; consolidated for ladder tensor networks in ARR-2026-29YZ0PQA699GV8T9 [7]
+and preceded by the protocol note ARR-2026-4P264G2DC08DTTKP [8]) tested whether a fixedPetz (w = 1) correlates with the inverse Creutz ratio
+collar regularized Petz recovery error Erec
+−1
+σeff
+= χ(2, 2)−1 on open 2 × 2 and 2 × 3 plaquette lattices. While the preliminary study
+established a monotone rank correlation across g ∈ [0.5, 2.5] (ρ = +1.00), its own revisions and
+subsequent internal audit exposed four fundamental obstructions that remained unresolved:
+1. Confinement-versus-gap degeneracy (v1 Remark 3.2): On the tested window g ∈
+Petz (w = 1), making
+[0.5, 2.5], the inverse spectral gap ∆(g)−1 also achieved ρ = +1.00 with Erec
+it impossible to separate confinement physics from generic correlation-length growth.
+2. Five-order-of-magnitude prescription sensitivity (v1 Remark 3.3): Re-implementing
+the link ordering and embedding reproduced E0 , χ(2, 2), and ⟨Gv ⟩ ≃ 1 to < 1%, yet yielded
+Petz (1) ∼ 10−5 at 2 × 2, g = 0.5 versus v1 Table 1’s 0.37, and failed to replicate v1’s 2 × 3
+Erec
+buffer saturation.
+2
+
+3. Non-CPTP regularization and absence of exact gauge-invariant theorems: Tracerenormalizing a δ = 10−12 -regularized Petz map on an ad-hoc extended Hilbert space
+(EHS) broke data-processing monotonicity and obscured the exact algebraic structure of the
+gauge-invariant observables.
+4. Unexamined weak-coupling (g ≪ 1) and periodic-torus (T2 ) structure: Truncating
+the coupling sweep at g ≥ 0.5 omitted the deconfined toric-code regime g → 0, where
+topological entanglement entropy γ = ln 2 and exact closed-loop non-recoverability emerge.
+This Version 2 reconstruction resolves all four obstructions rigorously and self-containedly.
+Unlike companion studies focused on abstract finite-dimensional ∗-subalgebra centers (ARR-2026-7
+R7V1N2Y1K877A8T [5]) or 1D transverse-field Ising criticality (ARR-2026-2VT5B14BC88EG9TD [6]),
+the present work is dedicated strictly to the (2 + 1)D Z2 Wegner–Kogut–Susskind lattice gauge
+theory. Our five main contributions are:
+• Exact open-boundary plaquette duality (Section 2, Theorem 2.1): Exact unitary
+equivalence between H(g) H
+(dim 2|P | ) and a 2D dual Ising model with explicit boundary
+phys
+pinning bp , enabling exact lifting V : Hdual ,→ Hlink with ⟨Gv ⟩ = 1 identically and exact ED
+up to 4 × 3 (dim Hphys = 4096 vs. dim Hlink = 231 ).
+• Exact rational perturbation series & Creutz area law (Section 3, Theorem 3.1):
+Exact strong- and weak-coupling expansions on 2 × 2, yielding χ(2, 2) = 2 ln g + ln(14/5) +
+2369 −4
++ O(g −8 ) (g → ∞) and χ(2, 2) = 74 g 4 + 4g 6 + 12 g 8 + O(g 10 ) (g → 0), proving
+53760 g
+analytically why ∆(g)−1 is unimodal around g ≈ 1/2 and why v1’s truncated window g ≥ 0.5
+masked the separation.
+• Shared-vertex GHZ-4 artifact & prescription dichotomy (Section 4, Theorem 4.1):
+Proof that 2 × 2 link-EHS opposite corners form an exact 4-level GHZ state at g = 0
+(IEHS = 2 ln 2, FEHS = 1/2, Erec = ln 2) because they share the central vertex vc , explaining
+v1’s 0.37 at g = 0.5 versus 0.0012 in the dual basis, while vertex-disjoint corners on 3 × 2
+factorize identically at g = 0.
+• Universal sharp Wilson-loop lower bound on gauge-invariant loop-algebra Petz
+recovery (Section 5, Theorem 5.1): An unconditional, parameter-free upper bound
+on Uhlmann recovery fidelity and lower bound on recovery error across all CPTP maps
+inv
+R : Minv
+B → MBC on any closed loop Γ = A ⊔ B ⊔ C in any finite (2 + 1)D Z2 lattice, plus
+the exact additive CMI decomposition Ialg = Icl + ∆Scoh and exact saturation at g → 0.
+• Periodic-torus T2 Kramers–Wannier self-duality & fixed-coupling geometry
+benchmarks (Sections 6 and 7, Theorem 6.1): Exact 8 × 8qand 4 × 4 spectral solution
+√
+√
+of the 2 × 2 torus with self-duality g ↔ 1/(2g) and ∆min = 64 − 32 2 at gc = 1/ 2,
+paired with reproducible ED sweeps across 2 × 2, 3 × 2, 3 × 3, and 4 × 3 (fixed-coupling
+equal-perimeter area separation).
+All 45 exact algebraic, combinatorial, and rational theorem cores are formally verified in standalone
+zero-Mathlib Lean 4.36.0 (Section 8). We make no unproved thermodynamic-limit or continuum
+confinement claim; all finite-size scope boundaries are explicitly stated in Section 9.
+
+2
+
+Model, Exact Plaquette Duality, and D4 Reduction
+
+Let G = (V, E, P ) be the planar square cell complex of an open Lx × Ly plaquette lattice
+(Lx , Ly ≥ 1), with vertices V = {0, . . . , Lx } × {0, . . . , Ly }, horizontal and vertical links E, and
+elementary plaquettes P = {0, . . . , Lx − 1} × {0, . . . , Ly − 1}:
+|V | = (Lx + 1)(Ly + 1),
+
+|E| = Lx (Ly + 1) + Ly (Lx + 1),
+3
+
+|P | = Lx Ly .
+
+Assign one qubit to each link ℓ ∈ E, giving the link Hilbert space Hlink = (C2 )⊗|E| with Pauli
+operators Xℓ , Zℓ . The Wegner–Kogut–Susskind (2 + 1)D Z2 Hamiltonian [16, 13] is
+H(g) = −g
+
+X
+
+Xℓ −
+
+ℓ∈E
+
+1X
+Bp ,
+g p∈P
+
+Bp =
+
+Y
+
+g > 0,
+
+Zℓ ,
+
+(1)
+
+ℓ∈∂p
+
+subject to the local Gauss-law constraints Gv |ψ⟩ = +|ψ⟩ for all v ∈ V , where Gv = ℓ∋v Xℓ . Every
+Q
+Gv commutes with H(g) and with all Gv′ , and satisfies the single global redundancy v∈V Gv = I
+because each link has two endpoints. The gauge-invariant physical subspace is
+Q
+
+Hphys = |ψ⟩ ∈ Hlink : Gv |ψ⟩ = |ψ⟩ ∀v ∈ V .
+
+
+Theorem 2.1 (Exact Open-Boundary Plaquette Duality and Isometry). For every open planar
+lattice Lx × Ly (Lx , Ly ≥ 1):
+(a) Dimension and Euler identity: |E| − (|V | − 1) = |P | = Lx Ly , so dim Hphys = 2Lx Ly .
+|E|
+
+(b) Exact F2 -homological isometry: In the link X-basis (Xℓ |x⟩ = (−1)xℓ |x⟩, x ∈ F2 ), Hphys is
+spanned by the Z2 1-cycles ker(∂1 ). Because the planar grid is contractible (H1 (G; F2 ) = 0),
+L
+|P |
+|E|
+the plaquette boundary map ∂2 : F2 → F2 , ∂2 (s) = p∈P sp ∂p, is an injective F2 -linear
+∼
+isomorphism onto ker(∂1 ), inducing an exact unitary isometry V : Hdual = (C2 )⊗|P | −
+→
+Hphys ⊂ Hlink via V |s⟩dual = |∂2 (s)⟩link,X .
+(c) Dual Ising Hamiltonian with boundary pinning: Under V (followed by a Hadamard rotation
+on every dual qubit mapping σpx 7→ τpz , σpz 7→ τpx ), Bp 7→ τpz and Xℓ maps to τpx1 τpx2 on interior
+links ℓ ∈ Eint shared by p1 , p2 and to τpx on boundary links ℓ ∈ Ebdry belonging to a single
+plaquette p. Thus H(g) H
+is unitarily equivalent to
+phys
+
+Hdual (g) = −g
+
+X
+
+τpx τqx − g
+
+⟨p,q⟩∈Eint
+
+X
+p∈P
+
+bp τpx −
+
+1X z
+τ ,
+g p∈P p
+
+(2)
+
+where bp ∈ {0, 1, 2, 3, 4} counts exterior boundary edges of plaquette p, satisfying |Eint | +
+P
+P
+p∈P bp = |E| and
+p∈P bp = 2(Lx + Ly ).
+Proof. (a) Expanding |V | = (Lx + 1)(Ly + 1) = Lx Ly + Lx + Ly + 1 and |E| = 2Lx Ly + Lx + Ly
+yields |E| + 1 = |V | + |P |, i.e. |E| − (|V | − 1) = |P |. Since the connected planar graph (V, E) has
+a spanning tree of |V | − 1 edges, removing one redundant vertex relation leaves |V | − 1 linearly
+|E|
+independent parity checks in F2 , so dimF2 ker(∂1 ) = |E| − (|V | − 1) = |P | and dim Hphys = 2|P | .
+(b) Every plaquette boundary ∂p meets each vertex in 0 or 2 edges, so ∂1 ◦ ∂2 = 0. If ∂2 (s) = 0,
+starting from any exterior boundary link (which belongs to a unique plaquette p) forces sp = 0;
+|P |
+inductively peeling plaquettes from the boundary proves s = 0. Since dimF2 F2 = dimF2 ker(∂1 ),
+∂2 is a bijection onto ker(∂1 ), making V unitary onto Hphys . (c) On |s⟩dual , Bp flips all four links
+of ∂p, sending |∂2 (s)⟩ 7→ |∂2 (s ⊕ ep )⟩, i.e. V † Bp V = σpx . Meanwhile Xℓ |∂2 (s)⟩ = (−1)(∂2 s)ℓ |∂2 (s)⟩,
+where (∂2 s)ℓ = sp1 ⊕ sp2 if ℓ is shared by p1 , p2 and (∂2 s)ℓ = sp if ℓ lies on the outer boundary of
+N
+p. Conjugating by p Hp (Hadamard) sends σpx 7→ τpz and σpz 7→ τpx , giving (2). Counting interior
+edges |Eint | = Lx (Ly − 1) + Ly (Lx − 1) and boundary edges 2(Lx + Ly ) gives |Eint | + 2(Lx + Ly ) =
+|E|.
+Remark 2.2 (Exact 1 × 1, 2 × 1, and D4 -Reduced 2 × 2 Models). Theorem 2.1 immediately solves
+the smallest open lattices in closed form:
+• Single plaquette (1 × 1, |E| = 4, |P | = 1): All four links are boundary
+links (b1 = 4), so
+p
+x − g −1 τ z . Its exact ground energy is E (g) = − 16g 2 + g −2 , spectral gap
+Hdual (g) =
+−4gτ
+0
+p
+∆(g) = 2 16g 2 + g −2 , and exact Wilson loop ⟨W (1, 1)⟩ = (1 + 16g 4 )−1/2 (Lean: single_
+plaquette_charpoly, single_plaquette_wilson_identity).
+4
+
+Table 1: Exact cross-check on the 2 × 2 open lattice between 16-dimensional dual plaquette ED
+(Hdual ) and 4096-dimensional link-space sparse ED (Hlink , Gauss penalty Λ = 100), confirming
+Theorem 2.1 to machine precision.
+g
+
+E0dual
+
+E0link
+
+|E0dual − E0link |
+
+∆dual (g)
+
+|∆dual − ∆link |
+
+0.2
+0.5
+1.0
+2.0
+
+−20.07728098
+−9.56601781
+−12.49728552
+−24.06247960
+
+−20.07728098
+−9.56601781
+−12.49728552
+−24.06247960
+
+4.62 × 10−14
+4.44 × 10−14
+1.78 × 10−14
+1.71 × 10−13
+
+9.64023906
+4.32956829
+7.80004254
+15.96921169
+
+1.95 × 10−13
+1.17 × 10−13
+3.55 × 10−15
+3.73 × 10−14
+
+• Two-plaquette ladder (2 × 1, |E| = 7, |P | = 2): Hdual (g) = −gτ1x τ2x − 3g(τ1x √
++ τ2x ) −
+g −1 (τ1z + τ2z ). Under plaquette swap τ1 ↔ τ2 , the antisymmetric state (|01⟩ − |10⟩)/ 2 is an
+exact eigenstate with eigenvalue Eodd (g) = +g independent of 1/g (Lean: two_plaquette_
+antisymmetric_exact_eigenstate).
+• 2 × 2 open lattice (|V | = 9, |E| = 12, |P | = 4): The link space has dim Hlink = 4096,
+whereas dim Hphys = 16. Under the dihedral symmetry group D4 of the 2 × 2 square, the 16
+dual X-basis states partition into 6 orbits of sizes (1, 4, 4, 2, 4, 1) with link Hamming weights
+w(s) ∈ {0, 4, 6, 8, 8, 8} (multiplicities 1, 4, 4, 7; Lean: link_weight_equals_dual_ising_
+energy, weight_spectrum_2x2_exact), reducing the ground-state sector to the exact 6 × 6
+symmetric matrix
+−12g −2/g
+0
+0
+0
+√0
+−2/g
+−4g
+−2/g − 2/g
+0
+0 
+
+
+
+ 0
+−2/g
+0
+0
+−2/g
+0
+
+
+D4
+√
+√
+H6 (g) = 
+.
+
+ 0
+−
+2/g
+0
+4g
+−
+2/g
+0
+√
+
+
+ 0
+4g
+−2/g 
+0
+−2/g − 2/g
+0
+0
+0
+0
+−2/g
+4g
+
+
+
+
+(3)
+
+Numerically, comparing 16 × 16 exact diagonalization of Hdual (g) against 4096 × 4096 penaltyenforced link-space Lanczos (Λ = 100) at g ∈ {0.2, 0.5, 1.0, 2.0} confirms exact agreement |∆E0 | ≤
+1.71 × 10−13 and |∆gap| ≤ 1.95 × 10−13 (Table 1).
+
+3
+
+Exact Perturbation Expansions, Creutz Area Law, and Gap
+Decoupling
+
+On the 2 × 2 open lattice, the spatial Wilson loops enclosing 1 × 1, 2 × 1, 1 × 2, and 2 × 2 plaquettes
+Q
+are W (1, 1) = B00 , W (2, 1) = B00 B10 , W (1, 2) = B00 B01 , and W (2, 2) = p Bp , and the Creutz
+ratio [3] is
+
+
+⟨W (2, 2)⟩ ⟨W (1, 1)⟩
+σeff (g) := χ(2, 2) = − ln
+.
+(4)
+⟨W (2, 1)⟩ ⟨W (1, 2)⟩
+Using the exact 16-dimensional dual representation of Theorem 2.1, we compute both the strongcoupling (u = g −2 ≪ 1) and weak-coupling (v = g 2 ≪ 1) Rayleigh–Schrödinger perturbation
+series in exact rational arithmetic.
+Theorem 3.1 (Exact Strong- and Weak-Coupling Expansions and Gap Unimodality on 2 × 2).
+For the 2 × 2 open Z2 lattice gauge theory (1)–(2):
+(a) Strong coupling (g ≫ 1, u = g −2 ): Writing Hdual (g) = g(H0sc + uVsc ) in the dual X-basis
+P
+(H0sc |s⟩ = −(12 − 2w(s))|s⟩, Vsc = − p σpx ), the exact ground energy, Wilson loops, and
+
+5
+
+Creutz ratio satisfy
+E0 (g)
+1
+1 4
+17
+= −12 − u2 +
+u +
+u6 + O(u8 ),
+g
+2
+384
+147456
+1 3
+17 5
+1
+u −
+u + O(u7 ),
+⟨W (1, 1)⟩ = u −
+4
+384
+98304
+7
+47 4
+151
+⟨W (2, 1)⟩ = u2 −
+u −
+u6 + O(u8 ),
+96
+18432
+14155776
+35 4
+5569 6
+⟨W (2, 2)⟩ =
+u −
+u + O(u8 ),
+4608
+7077888
+⟨W (2, 2)⟩⟨W (1, 1)⟩
+5
+2369 3
+= u−
+u + O(u5 ),
+⟨W (2, 1)⟩2
+14
+150528
+ 
+2369
+14
++
+χ(2, 2) = 2 ln g + ln
++ O(g −8 ).
+5
+53760 g 4
+
+(5)
+(6)
+(7)
+(8)
+(9)
+(10)
+
+(b) Weak coupling (g ≪ 1, v = g 2 ): Writing Hdual (g) = g −1 (H0wc + vVwc ) in the dual Z-basis
+P
+P
+P
+(H0wc = − p τpz , Vwc = −2 p τpx − ⟨p,q⟩ τpx τqx ), the exact ground energy, Wilson loops,
+and Creutz ratio satisfy
+115 4
+v + O(v 5 ),
+8
+9
+345 4
+⟨W (1, 1)⟩ = 1 − v 2 − 8v 3 −
+v + O(v 5 ),
+4
+32
+17
+99
+⟨W (2, 1)⟩ = 1 − v 2 − 14v 3 − v 4 + O(v 5 ),
+4
+8
+2
+3
+4
+⟨W (2, 2)⟩ = 1 − 8v − 24v + 2v + O(v 5 ),
+7
+1
+χ(2, 2) = g 4 + 4g 6 + g 8 + O(g 10 ).
+4
+2
+g E0 (g) = −4 − 9v 2 − 16v 3 −
+
+(11)
+(12)
+(13)
+(14)
+(15)
+
+(c) Analytical explanation of v1 Remark 3.2: Because the unperturbed first-excitation gaps
+satisfy ∆wc (g) = 2/g → +∞ (g → 0) and ∆sc (g) = 8g → +∞ (g → ∞), with asymptotic
+sum ∆wc (g) + ∆sc (g) ≥ 8 minimized uniquely at g = 1/2, the inverse gap ∆(g)−1 is strictly
+unimodal on (0, ∞) (peaking near g∗ ≈ 0.49, where ∆(0.5) = 4.3296), whereas χ(2, 2)−1
+decreases monotonically from +∞ to 0. Truncating the v1 sweep to g ∈ [0.5, 2.5] sampled
+exclusively the right wing g ≥ g∗ , artificially locking χ(2, 2)−1 and ∆(g)−1 at Spearman
+ρ = +1.00.
+(0)
+
+Proof. (a) The non-degenerate ground state of H0sc is |0⟩ with E0 = −12 and exact exci(0)
+sc
+(n) ⟩ =
+tation denominators ∆sc
+s = 2w(s) ∈ {8, 12, 16} for s ̸= 0. Solving (H0 − E0 )|ψ
+P
+(n−k) ⟩ with ⟨0|ψ (n) ⟩ = δ
+−Vsc |ψ (n−1) ⟩ + n−1
+n0 recursively yields the exact integer-scaled
+k=1 Ek |ψ
+(1)
+perturbation vectors |ψ ⟩ (denominator 8), |ψ (2) ⟩ (192), |ψ (3) ⟩ (3072), and |ψ (4) ⟩ (73728), verified
+component-by-component in Lean 4 (sc_rspt_order1_exact–sc_rspt_order4_exact). Evaluating ⟨ψ|W |ψ⟩/⟨ψ|ψ⟩ gives c11 = 1/4, c21 = 7/96, c22 = 35/4608, and c22 c11 /c221 = 5/14 (sc_wilson_
+leading_coefficients_exact, sc_creutz_prefactor_five_fourteenths); higher orders to u6
+are verified in zero-float SymPy (src/exact_verify.py). (b) In the dual Z-basis, H0wc has non(0)
+degenerate ground state |0000⟩ with E0 = −4 and denominators 2 popcount(s). Solving RSPT
+to order v 4 gives integer-scaled |ϕ(1) ⟩ (denominator 4) and |ϕ(2) ⟩ (8), verified component-wise in
+P
+(1)
+Lean 4 (wc_rspt_orders_1_2_3_exact). At order v 2 , ⟨WM ⟩ = 1−2v 2 par(s∧M )=1 (ϕs )2 +O(v 3 ),
+yielding d11 = 9/4, d21 = 17/4, d22 = 8, and leading Creutz coefficient d22 + d11 − 2d21 = 7/4 (wc_
+wilson_and_creutz_seven_fourths). (c) For any g = p/q > 0, 2/g+8g−8 = 2(q−2p)2 /(pq) ≥ 0
+with equality iff g = 1/2 (asymptotic_gap_unimodality_bound). Thus ∆(g) diverges at both
+ends while remaining finite at g = 1/2, forcing ∆(g)−1 to vanish at both g → 0 and g → ∞
+whereas χ(2, 2)−1 diverges as 74 g −4 → +∞ as g → 0 and decays as (2 ln g)−1 → 0 as g → ∞.
+6
+
+(a) Exact rational RSPT vs. ED for χ(2, 2)
+
+101
+100
+
+Exact 2 × 2 gap Δ(g)
+Weak asymptote 2/g
+Strong asymptote 8g
+Asymptote crossing g = 1/2
+
+20
+
+10−1
+
+Spectral gap Δ(g)
+
+Creutz ratio χ(2, 2)
+
+(b) Spectral gap unimodality breaks v1 σ--Δ lock
+
+25
+
+10−2
+10−3
+10−4
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+Coupling g
+
+2.0
+
+10
+5
+
+Exact ED χ(2, 2) (2 × 2)
+Exact weak RSPT: 74 g4 + 4g6 + 12 g8
+2369 −4
+Exact strong RSPT: 2ln g + ln 145 + 53760
+g
+
+10−5
+
+15
+
+0
+
+2.5
+
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+Coupling g
+
+2.0
+
+2.5
+
+Figure 1: Exact rational perturbation theory (Theorem 3.1) versus exact diagonalization on the
+2 × 2 open lattice. (a) Creutz ratio χ(2, 2) matched by exact weak-coupling ( 74 g 4 + 4g 6 + 12 g 8 )
+2369 −4
+and strong-coupling (2 ln g + ln 14
+5 + 53760 g ) series. (b) Spectral gap ∆(g) with weak (2/g)
+and strong (8g) asymptotes crossing at g = 1/2, proving ∆(g)−1 is unimodal and breaking the
+truncated-window v1 degeneracy.
+Figure 1 demonstrates the agreement between (10), (15), and exact diagonalization: at g = 0.10,
+(15) gives 0.000179 (ED: 0.00018); at g = 2.50, (10) gives 2.86333 (ED: 2.86333, exact to all five
+shown digits).
+
+4
+
+Shared-Vertex Gauss-Law Artifact and Prescription Dichotomy
+
+To resolve v1 Remark 3.3 (where 2 × 2 opposite-corner Petz errors differed by orders of magnitude
+between Table 1’s 0.37 and the verification suite’s ∼ 10−5 at g = 0.5), we compare three welldefined reduced-state prescriptions on open lattices using the exact support-projected standard
+Petz recovery map [15]
+1/2 
+
+−1/2
+
+PB→BC (ρAB ) := IA ⊗ ρBC IA ⊗ ρB
+
+
+
+
+
+−1/2
+
+⊗ IC ρAB ⊗ IC IA ⊗ ρB
+
+
+
+1/2 
+
+⊗ IC IA ⊗ ρBC ,
+
+(16)
+
+where inverses are Moore–Penrose pseudoinverses on supp(ρB ) (no trace renormalization, preserving
+complete positivity
+and trace preservation on supp(ρAB )), and define the Uhlmann root fidelity
+q√ √
+Petz := − ln F (ρ
+F (ρ, σ) = Tr
+ρσ ρ and Petz recovery error Erec
+ABC , PB→BC (ρAB )).
+Theorem 4.1 (Prescription Dichotomy and 2 × 2 Shared-Vertex GHZ-4 Artifact). Consider the
+opposite-corner plaquette geometry A = pSW , C = pNE on finite open lattices:
+(a) Gauge-invariant dual-plaquette prescription (Hdual = (C2 )⊗|P | ): Both extreme limits g → 0
+(|ψ0 ⟩ = |0⟩⊗|P | ) and g → ∞ (|ψ0 ⟩ = |+⟩⊗|P | ) are exact product states across plaquettes.
+dual → 0 as both g → 0
+Hence for every tripartition (A, B, C) of P , Idual (A : C|B) → 0 and Erec
+and g → ∞.
+(b) 2 × 2 link-space EHS shared-vertex GHZ-4 artifact: On the 2 × 2 open lattice (12 links), let
+A = ∂p00 (4 links), C = ∂p11 (4 links), and B = E \ (A ∪ C) (4 links). Although A ∩ C = ∅,
+the central vertex vc = (1, 1) has star Gvc = XA,1 XA,2 XC,1 XC,2 with zero support in B. In
+the link X-basis at g → 0, B uniquely encodes (s1 , s2 ) ∈ F22 , while A encodes (s0 , s1 , s2 ) and
+C encodes (s1 , s2 , s3 ), collapsing the 16-term toric-code state into an exact 4-level GHZ state
+|ψEHS (g → 0)⟩ =
+
+1
+2
+
+X
+
+|us1 ,s2 ⟩A ⊗ |bs1 ,s2 ⟩B ⊗ |vs1 ,s2 ⟩C ,
+
+(s1 ,s2 )∈F22
+
+7
+
+(17)
+
+where {|uk ⟩A }, {|bk ⟩B }, {|vk ⟩C } are each orthonormal 4-element sets. Consequently, as
+g → 0,
+1
+Petz
+EHS
+IEHS (A : C|B) → 2 ln 2,
+FEHS
+→ ,
+Erec
+(w = 1) → ln 2.
+(18)
+2
+(c) 3 × 2 vertex-disjoint decoupling: On the 3 × 2 open lattice (6 plaquettes, 17 links), opposite
+corners A = ∂p00 and C = ∂p21 share zero links, zero vertices, and zero incident plaquettes
+({p00 , p10 , p01 } vs. {p20 , p11 , p21 }). Consequently, at g = 0 the link-space reduced density
+EHS ⊗ ρEHS , so I 3×2 (A : C) → 0 and E EHS,3×2 (w =
+matrix factorizes identically as ρEHS
+rec
+AC = ρA
+C
+EHS
+0) → 0 as g → 0.
+Proof. (a) In Hdual (g), setting g → 0 minimizes − p τpz at |0⟩⊗|P | , while g → ∞ minimizes
+P
+P
+− ⟨p,q⟩ τpx τqx − p bp τpx uniquely (since bp > 0 breaks global spin-flip degeneracy) at |+⟩⊗|P | ;
+product states have zero CMI and unit Petz fidelity (dual_product_state_zero_cmi_both_
+limits). (b) On 2 × 2, Lean 4 directly certifies that Gvc ∩ B = ∅, |Gvc ∩ A| = |Gvc ∩ C| = 2
+(shared_vertex_gauss_lock_2x2), and that the restrictions of ∂2 (s) to B, A, and C are bijective with (s1 , s2 ), (s0 , s1 , s2 ), and (s1 , s2 , s3 ) respectively (ehs_2x2_exact_fiber_structure).
+Summing over s0 ∈ F2 inside A and s3 ∈ F2 inside C for each fixed k = (s1 , s2 ) defines
+P
+P
+orthonormal unit vectors |uk ⟩A = √12 s0 |a(s0 , k)⟩A and |vk ⟩C = √12 s3 |c(k, s3 )⟩C , yieldP
+
+ing (17). Because (17) is a 4-level GHZ state, ρA , ρB , ρC each have spectrum { 14 , 14 , 14 , 14 },
+giving IEHS (A : C|B) = S(A) + S(C) − S(B) = 2 ln 2. Tracing out C decoheres |GHZ4 ⟩ into
+P
+P
+ρAB = 14 k |uk , bk ⟩⟨uk , bk |, so PB→BC (ρAB ) = 14 k |uk , bk , vk ⟩⟨uk , bk , vk | has squared Uhlmann fidelity ⟨GHZ4 |P(ρAB )|GHZ4 ⟩ = 4· 14 · 14 = 14 (ehs_2x2_exact_cmi_and_petz_squared_fidelity),
+EHS = ln 2. (c) On 3×2, Lean 4 certifies that the sets of plaquettes overlapgiving FEHS = 1/2 and Erec
+ping A ({0, 1, 3}) and C ({2, 4, 5}) are disjoint (opposite_corners_3x2_disjoint_plaquette_
+support, opposite_corners_3x2_exact_plaquette_partition); thus the uniform sum over
+s ∈ F62 splits as independent sums over (s0 , s1 , s3 ) and (s2 , s4 , s5 ) inside A and C after tracing out links outside A ∪ C, verified exactly over Q in src/exact_verify.py (ρAC = ρA ⊗ ρC
+identically).
+Theorem 4.1 resolves both mysteries of v1 simultaneously (Figure 2):
+EHS (1) = 0.36895—matching v1
+• At 2 × 2, g = 0.50, the exact link-EHS prescription gives Erec
+dual (1) = 0.00121
+Table 1’s 0.37—while the gauge-invariant dual-plaquette prescription gives Erec
+(305× smaller!), fully explaining v1 Remark 3.3.
+dual (1) is unimodal and tracks the
+• Across the full two-phase sweep g ∈ [0.05, 2.5] (n = 15): Erec
+dual
+−1
+dual
+−1
+dual (1)
+spectral gap (ρ(Erec , ∆ ) = +0.943 vs. ρ(Erec , χ ) = +0.439); on 3 × 2, both Erec
+EHS (0) vanish as g → 0 and peak near g ≈ 0.5. Thus link-EHS
+and vertex-disjoint Erec
+monotonicity on 2 × 2 is a corner-contact GHZ-4 artifact, not a bulk confinement signal.
+
+5
+
+Universal Sharp Wilson-Loop Lower Bound on Loop-Algebra
+Petz Recovery
+
+Having shown that contractible plaquette partitions either vanish in the deconfined phase or suffer
+from shared-vertex artifacts, we now identify the exact gauge-invariant algebraic observable that
+links Petz recoverability directly and unconditionally to Wilson loops.
+Let Γ ⊂ E be any simple closed loop of links on any finite (2 + 1)D Z2 lattice (open or
+periodic, arbitrary size), partitioned into three non-empty disjoint link subsets Γ = A ⊔ B ⊔ C
+with A, C ̸= ∅ (for example, opposite arcs A, C separated by two buffer arcs B = B1 ⊔ B2 around
+a ring). Consider the gauge-invariant loop algebra
+Minv
+Γ := {Xℓ }ℓ∈Γ , WΓ ⊂ B(Hphys ),
+
+WΓ :=
+
+Y
+ℓ∈Γ
+
+8
+
+Zℓ .
+
+(19)
+
+(a) 2 × 2 open lattice: prescription & gap decoupling
+
+Petz error Erec / Δ(g)−1
+
+0.7
+0.6
+
+1
+
+0.5
+0.4
+0.3
+0.2
+0.1
+
+100
+
+Petz recovery error (log scale)
+
+v1 window (g ≥ 0.5)
+EEHS(w = 1) (shared vertex vc, → ln 2)
+alg
+Erec (Γ2 × 2) (loop algebra, → 12 ln 2)
+100 × Edual(w = 1) (unimodal, ρΔ− = 0.93)
+Inverse spectral gap Δ(g)−1
+
+0.0
+0.0
+
+0.5
+
+1.0
+
+1.5
+
+Coupling g
+
+2.0
+
+(b) 3 × 2 open lattice: vertex-disjoint patches vanish as g → 0
+1 ln 2
+2
+
+10−1
+10−2
+10−3
+10−4
+10−5
+alg
+Embedded loop Erec
+(Γ2 × 2) → 12 ln 2
+Vertex-disjoint corners EEHS(w = 0) → 0
+Dual plaquettes Edual(w = 1) → 0
+
+10−6
+10−7
+0.00
+
+2.5
+
+0.25
+
+0.50
+
+0.75
+
+1.00
+
+1.25
+
+Coupling g
+
+1.50
+
+1.75
+
+2.00
+
+Figure 2: Resolution of v1 Remarks 3.2 and 3.3 (Theorem 4.1). (a) On 2 × 2, extending below v1’s
+dual (tracking ∆−1 ) from
+shaded window g ≥ 0.5 separates the unimodal dual-plaquette error Erec
+the monotone shared-vertex link-EHS error (→ ln 2) and the gauge-invariant loop-algebra error
+(→ 12 ln 2). (b) On 3 × 2, vertex-disjoint opposite corners vanish as g → 0 in both EHS and dual
+prescriptions, whereas the embedded 8-link loop algebra retains its exact 21 ln 2 deconfined floor.
+Every generator commutes with all vertex stars Gv : [Xℓ , Gv ] = 0 trivially, and [WΓ , Gv ] = 0
+because Γ is closed so every vertex meets an even number of links in Γ. By contrast, on any
+proper subset S ⊊ Γ (in particular A, B, C, AB, BC), no closed loop of Zℓ fits inside S, so the
+gauge-invariant subalgebra is purely abelian:
+∼ 2|S|
+Minv
+S = {Xℓ }ℓ∈S = C
+
+(S ⊊ Γ).
+
+This sudden appearance of the non-local generator WΓ on Γ = A ⊔ B ⊔ C is the exact finite-lattice
+realization of Haag-duality violation [2, 1].
+Since WΓ anticommutes with every Xℓ (ℓ ∈ Γ) and WΓ2 = I, the center of Minv
+Γ is generated
+|Γ|−1 orthogonal 2 × 2 matrix
+by all pairwise products {Xℓ Xℓ′ }ℓ,ℓ′ ∈Γ , decomposing Minv
+into
+2
+Γ
+|Γ|
+blocks indexed by complement pairs [x] = {x, x̄} (x̄ = x ⊕ 1Γ ∈ F2 ):
+Minv
+Γ
+
+∼
+=
+
+!
+
+M
+
+M2 (C),
+
+ρMinv =
+
+M
+
+Γ
+
+|Γ|
+[x]∈F2 /⟨1Γ ⟩
+
+[x]
+
+p(x) c([x])
+,
+c([x])∗ p(x̄)
+
+(20)
+
+where p(x) = ⟨ψ|PX|Γ =x |ψ⟩ ≥ 0, |c([x])|2 ≤ p(x)p(x̄), and the Wilson-loop expectation value is
+identically the total off-diagonal coherence:
+⟨WΓ ⟩ = Tr WΓ ρMinv = 2
+
+
+X
+
+Γ
+
+Re c([x]).
+
+(21)
+
+[x]
+
+For the ground state of H(g) (g > 0), Perron–Frobenius guarantees nonnegative amplitudes in the
+P
+X-basis, so c([x]) ≥ 0 and ⟨WΓ ⟩ = 2 [x] c([x]) ≥ 0.
+Theorem 5.1 (Universal Sharp Wilson-Loop Obstruction to Loop-Algebra Petz Recovery). Let
+|ψ⟩ ∈ Hphys be any gauge-invariant state (real or complex) on any finite (2 + 1)D Z2 lattice, and
+let Γ = A ⊔ B ⊔ C (A, C ̸= ∅) be any simple closed loop with algebra Minv
+Γ (19).
+(a) Exact decoherence of every CPTP recovery map: Because Minv
+AB is abelian, for every CPTP
+alg
+inv
+inv
+recovery channel R : MB → MBC (and in particular the exact algebraic Petz map PB→BC
+,
+which outputs the classical Markov product q(xA , xB , xC ) = p(xA , xB )p(xB , xC )/p(xB )),
+the recovered state σ := (IMinv ⊗ R)(ρMinv ) is block-diagonal in the XΓ -basis with zero
+A
+AB
+off-diagonal coherences (Tr(WΓ σ) = 0).
+9
+
+(b) Sharp universal fidelity upper bound and recovery-error lower bound: For every CPTP map
+inv
+R : Minv
+B → MBC ,
+s
+
+F ρMinv , (IMinv ⊗ R)(ρMinv ) ≤
+
+
+A
+
+Γ
+
+1+
+
+1 − ⟨WΓ ⟩2
+,
+2
+
+p
+
+AB
+
+(22)
+
+and hence the universal recovery error satisfies
+alg
+Erec
+(Γ) := − ln F
+
+1
+1+
+≥ − ln
+2
+
+p
+
+1 − ⟨WΓ ⟩2
+2
+
+!
+
+≥
+
+⟨WΓ ⟩2
+.
+8
+
+(23)
+
+(c) Exact CMI coherence decomposition and entropy lower bound: The algebraic conditional
+mutual information splits into two strictly nonnegative terms,
+Ialg (A : C|B) = Icl (XA : XC | XB ) + ∆Scoh (Γ),
+
+(24)
+
+where Icl = H(pAB ) + H(pBC ) − H(pB ) − H(pΓ ) ≥ 0 is the classical electric-flux CMI and
+∆Scoh (Γ) := H(pΓ ) − S(ρMinv ) ≥ 0 is the relative entropy of Wilson-loop coherence, which
+Γ
+satisfies the sharp universal lower bound
+∆Scoh (Γ) ≥ ln 2 − h2
+
+
+
+1 + |⟨WΓ ⟩|
+2
+
+
+
+≥
+
+⟨WΓ ⟩2
+,
+2
+
+(25)
+
+with binary entropy h2 (t) = −t ln t − (1 − t) ln(1 − t).
+(d) Exact saturation at g → 0: On the 8-link outer ring Γ2×2 of the 2 × 2 open lattice (with
+A = bottom 2 links, C = top 2 links, B = left+right 4 links, tracing out the inner 4-link star
+D, so A and C are strictly vertex-disjoint), the g → 0 reduced state consists of 8 orthogonal
+1
+1
+pure Bell blocks with a = b = c = 16
+and classical Markov output u = v = 16
+, yielding
+⟨WΓ2×2 ⟩ = 1,
+
+Ialg = ∆Scoh = ln 2,
+
+1
+FPetz = sup F = √ ,
+2
+R
+
+alg
+Erec
+=
+
+1
+ln 2,
+2
+
+simultaneously saturating (22), (23), (25), and the Fawzi–Renner inequality Ialg (A : C|B) ≥
+−2 ln Fmax with exact equality.
+Proof. (a) Every element of Minv
+= xA |xA ⟩⟨xA | ⊗ ρ̃B (xA ).
+AB commutes with {Xℓ }ℓ∈A , so ρMinv
+AB
+Applying IMinv ⊗ R preserves block-diagonality in xA ; since WΓ flips all bits of xA (as A ̸= ∅), WΓ
+A
+is strictly off-diagonal between distinct xA sectors, forcing Tr(WΓ σ) = 0 and making each 2 ×!2
+a c
+block of σ diagonal: σ[x] = diag(u[x] , v[x] ) with u[x] , v[x] ≥ 0. (b) On a single block ρ[x] = ∗
+c b
+√
+√
+and σ[x] = diag(u, v) with q = u + v, M = σ[x] ρ[x] σ[x] has trace au + bv and determinant
+(ab − |c|2 )uv, so its squared Uhlmann fidelity is
+P
+
+F (ρ[x] , σ[x] )2 = (Tr
+
+√
+
+q
+
+M )2 = au + bv + 2 (ab − |c|2 )uv.
+
+Set p = a + b and R = p2 − 4|c|2 . Using the algebraic identity (a − b)2 + 4(ab − |c|2 ) = p2 −
+4|c|2 (Lean: block_2x2_discriminant_identity) and Cauchy–Schwarz (block_2x2_cauchy_
+schwarz_squared_identity, block_2x2_variational_fidelity_upper_bound),
+p
+
+q
+√
+2F (ρ[x] , σ[x] )2 − pq = (a − b)(u − v) + 4 ab − |c|2 uv
+
+≤
+
+q
+
+(a − b)2 + 4(ab − |c|2 )
+
+10
+
+q
+
+(u − v)2 + 4uv = Rq,
+
+−1
+ln 1 + √ 12− ⟨W⟩
+2
+
+Theorem 4 sharp bound
+Quadratic lower bound ⟨W⟩2/8
+Forbidden for ALL CPTP B BC
+alg
+2 × 2 outer ring ED (Erec )
+alg
+3 × 3 bulk ring ED (Erec )
+
+0.35
+0.30
+
+(b) Exact quantum coherence deficit vs. Wilson loop
+
+2
+
+Wilson-loop coherence deficit ΔScoh(Γ)
+
+alg
+Algebraic Petz recovery error Erec
+(Γ)
+
+(a) Universal fidelity bound across all couplings & sizes
+
+→
+
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+Closed Wilson-loop expectation ⟨WΓ⟩
+
+0.7
+
+Theorem 4b bound ln 2 − h2( 1 +2W )
+Forbidden for ΔScoh(Γ)
+2 × 2 outer ring ΔScoh
+3 × 3 bulk ring ΔScoh
+⟨
+
+0.6
+
+⟩
+
+0.5
+0.4
+0.3
+0.2
+0.1
+0.0
+
+1.0
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+Closed Wilson-loop expectation ⟨W ⟩
+
+1.0
+
+Γ
+
+Figure 3: Verification of Theorem 5.1 across all couplings g ∈ [0.05, 2.5] on the 2 × 2 outer 8-link
+ring and the 3 × 3 bulk-embedded 8-link ring (dim Hphys = 512). (a) Universal CPTP recovery
+alg (Γ). (b) Universal coherence deficit lower
+error lower bound (23) vs. exact algebraic Petz error Erec
+bound (25) vs. exact ∆Scoh (Γ). Both saturate sharply at ⟨WΓ ⟩ → 1.
+giving F (ρ[x] , σ[x] )2 ≤ 2q p +
+P
+Schwarz with [x] q[x] = 1,
+
+p
+
+p2 − 4|c|2 . Summing over all blocks [x] and applying Cauchy–
+
+
+v
+q
+u
+uX p[x] + p2 − 4|c[x] |2
+X
+[x]
+u
+.
+F (ρMinv , σ) =
+F (ρ[x] , σ[x] ) ≤ t
+Γ
+
+[x]
+
+[x]
+
+2
+
+By subadditivity of (p, c) 7→ p2 q
+− 4|c|2 (Lean: jensen_sqrt_concavity_identity,
+jensen_
+q P
+p
+P
+P
+2
+2
+2
+2
+sqrt_subadditivity_step), [x] p[x] − 4|c[x] | ≤ ( [x] p[x] ) − 4( [x] |c[x] |) ≤ 1 − ⟨WΓ ⟩2 ,
+p
+
+proving (22). Finally, setting S = 1 − ⟨WΓ ⟩2 , the elementary identity 2(1 − S) − ⟨WΓ ⟩2 =
+⟨WΓ ⟩2
+(1 − S)2 ≥ 0 (quadratic_fidelity_deficit_bound) gives 1 − F 2 ≥ 1−S
+2 ≥
+4 , and − ln F =
+p
+
+2
+
+inv
+inv
+≥ ⟨W8Γ ⟩ . (c) Since Minv
+− 12 ln(1 − (1 − F 2 )) ≥ 1−F
+AB , MBC , MB are abelian, their von Neumann
+2
+entropies equal the Shannon entropies H(pAB ), H(pBC ), H(pB ), yielding (24) identically. On
+each normalized 2 × 2 block with diagonal weights ( 1+x
+, 1−x
+2p
+2 ) (x ≥ 0) and off-diagonal coherence
+1
+1±r
+2
+γ = |c|/p ∈ [0, 2 ], the eigenvalues are 2 with r = x + 4γ 2 ≥ x. Differentiating fγ (x) :=
+1+r
+h2 ( 1+x
+2 ) − h2 ( 2 ) gives
+2
+
+x
+fγ′ (x) = − artanh(x) + artanh(r) = x
+r
+
+
+
+artanh(r) artanh(x)
+−
+r
+x
+
+
+
+≥0
+
+2k
+because artanh(z)/z = ∞
+k=0 z /(2k + 1) is strictly increasing on [0, 1). Hence fγ (x) ≥ fγ (0) =
+1+t
+′′
+2 −1 ≥ 1 > 0, Jensen’s inequality
+ln 2 − h2 ( 1+2γ
+2 ). Since ϕ(t) := ln 2 − h2 (P2 ) has ϕ (t) = (1 − t )
+with weights p[x] gives ∆Scoh (Γ) ≥ ϕ 2 [x] |c[x] | ≥ ϕ(|⟨WΓ ⟩|) ≥ 12 ⟨WΓ ⟩2 . (d) On 2 × 2, Lean 4
+certifies that A, B, C, D partition all 12 links with A, C strictly vertex-disjoint, ∂2 (15) = Γ2×2
+(lw_ring_2x2_vertex_disjoint_and_wilson_support), the inner-star restriction has exact 2element kernel {0, 15} (lw_ring_2x2_exact_two_element_inner_kernel), and B determines all
+4 bits of s uniquely (lw_ring_2x2_outer_B_determines_s_uniquely). Thus tracing out D at
+1
+g = 0 yields 8 orthogonal pure Bell blocks with a = b = c = 16
+, while B fully decoheres ρAB , giving
+√
+p
+1
+u = v = 16 and FPetz = 8 · 1/128 = 1/ 2 (exact_saturation_at_unit_wilson_loop).
+
+P
+
+11
+
+6
+
+Exact Periodic-Torus T2 Kramers–Wannier Self-Duality
+
+On a periodic Lx × Ly torus T2 , |V | = |P | = Lx Ly and |E| = 2Lx Ly , giving |V | − 1 independent
+Gauss laws and dim Hphys = 2Lx Ly +1 , which splits into four homological sectors of dimension
+Q
+2Lx Ly −1 because p∈P Bp = I. For the minimal periodic torus 2 × 2 (|V | = 4, |E| = 8, |P | = 4),
+the trivial homology sector has dimension 23 = 8 and admits a complete closed-form solution.
+Theorem 6.1 (Exact Spectrum and Kramers–Wannier Self-Duality on the 2 × 2 Torus T2 ). In
+P
+P
+the 8-dimensional trivial homology sector of HT2 (g) = −g 8ℓ=1 Xℓ − g −1 4p=1 Bp on the 2 × 2
+periodic torus:
+(a) Exact 4 × 4 symmetric block and complete characteristic polynomial: The 8 basis states
+have electric link weights (0, 4, 4, 4, 4, 4, 8, 4) and partition into four symmetry orbits of sizes
+(1, 4, 2, 1) spanning an exact invariant subspace with reduced Hamiltonian
+−8g
+−2/g
+0
+0
+√
+−2/g
+
+2
+0
+−2
+2/g
+−2/g
+
+
+√
+H4T (g) = 
+,
+ 0
+0
+0 
+−2 2/g
+0
+−2/g
+0
+8g
+
+
+
+
+(26)
+
+while the 4-dimensional orthogonal complement consists identically of zero-energy eigenstates
+(E = 0). The full 8 × 8 characteristic polynomial is
+det λI − HT2 (g) = λ
+
+
+4
+
+
+
+16
+λ − 64g + 2 λ2 + 512 ,
+g
+
+
+4
+
+2
+
+
+
+q
+
+giving exact nonzero eigenvalues λ±± (g) = ± 32g 2 + 8g −2 ±
+
+
+
+p
+
+(27)
+
+(32g 2 + 8g −2 )2 − 512.
+
+(b) Exact Kramers–Wannier spectral self-duality: The entire spectrum of HT2 (g) is strictly
+1
+invariant under g 7→ 2g
+(in particular, HT2 (1/2) and HT2 (1) share the exact characteristic
+4
+4
+2
+polynomial λ (λ − 80λ + 512)).
+√
+(c) Unique exact minimum spectral gap at gc = 1/ 2: The invariant S(g) = 64g 2 + 16g −2
+satisfies S(g) − 64 = √
+16(2g 2 − 1)2 /g 2 ≥ 0, achieving its unique global minimum at the
+self-dual point gc = 1/ 2, where
+q
+
+E0 (gc ) = −4 2 +
+
+√
+
+2,
+
+q
+
+E1 (gc ) = −4 2 −
+
+√
+
+2,
+
+∆min =
+
+q
+
+√
+64 − 32 2 ∈ (4.329, 4.330),
+
+satisfying the exact minimal polynomial ∆4min − 128∆2min + 2048 = 0.
+2
+
+Proof. All combinatorial orbit counts, 3p=0 Bp = I, the cofactor expansion of g 2 det(λI − H4T (g)),
+invariance under g 7→ 1/(2g), the sum-of-squares minimum at gc2 = 1/2, the minimal polynomial of
+∆min , and the rational bracket 4.329 < ∆min < 4.330 are proved formally in Lean 4 (torus_2x2_
+plaquette_redundancy_and_weights through torus_2x2_min_gap_rational_bracket) and
+cross-checked on the full 8 × 8 symbolic matrix in src/exact_verify.py.
+Q
+
+7
+
+Reproducible Finite-Lattice ED Benchmarks
+
+Using Theorem 2.1, our segregated script scripts/run_ed_benchmarks.py performs exact diagonalization across five lattices—2 × 2 (dim Hphys = 16), 3 × 2 (dim 64), 3 × 3 (dim 512),
+4 × 3 (dim 4096), and the 2 × 2 periodic torus (dim 8)—storing all outputs deterministically in
+data/ed_benchmarks.json.
+
+12
+
+Table 2: Representative rows of the 15-point 2 × 2 open-lattice ED sweep (g ∈ [0.05, 2.50])
+dual (1),
+comparing gap ∆, Creutz ratio χ(2, 2), Wilson loop ⟨W2×2 ⟩, contractible dual Petz error Erec
+EHS
+alg
+shared-vertex link-EHS error Erec (1), gauge-invariant loop-algebra error Erec , Theorem 5.1 lower
+bound Ebnd , and coherence deficit ∆Scoh .
+g
+
+∆(g)
+
+χ(2, 2)
+
+dual
+EHS
+⟨W2×2 ⟩ Erec
+(1) Erec
+(1)
+
+0.05 39.9005 0.00001 0.99995 0.00000
+0.20 9.6402 0.00306 0.98570 0.00011
+0.40 4.7492 0.05899 0.73695 0.00110
+0.50 4.3296 0.15078 0.44857 0.00121
+0.70 5.3031 0.48632 0.08588 0.00032
+1.00 7.8000 1.07303 0.00685 0.00003
+1.50 11.9293 1.84923 0.00029 0.00000
+2.50 19.9841 2.86333 0.00000 0.00000
+
+0.69312
+0.68570
+0.54221
+0.36895
+0.12529
+0.03113
+0.00617
+0.00080
+
+alg
+Erec
+
+Ebnd
+
+∆Scoh
+
+0.34652
+0.33284
+0.17915
+0.08104
+0.00997
+0.00064
+0.00003
+0.00000
+
+0.34158
+0.26871
+0.08838
+0.02730
+0.00092
+0.00001
+0.00000
+0.00000
+
+0.69310
+0.67893
+0.45386
+0.23672
+0.03118
+0.00178
+0.00006
+0.00000
+
+Table 3: Spearman rank correlations ρ on the 2 × 2 open lattice: v1 truncated window (g ≥ 0.50,
+n = 9) versus full two-phase window (g ∈ [0.05, 2.50], n = 15). Extending across the gap minimum
+g∗ ≈ 0.49 breaks the v1 χ−1 –∆−1 degeneracy completely.
+v1 window (g ≥ 0.50, n = 9)
+
+Full window (g ∈ [0.05, 2.50], n = 15)
+
+Observable
+
+ρ(·, χ−1 )
+
+ρ(·, ∆−1 )
+
+ρ(·, χ−1 )
+
+ρ(·, ∆−1 )
+
+dual
+(1) (contractible dual)
+Erec
+EHS
+Erec (1) (shared-vertex GHZ-4)
+alg
+Erec
+(Γ2×2 ) (loop algebra)
+∆Scoh (Γ2×2 ) (loop coherence)
+
++1.000
++1.000
++1.000
++1.000
+
++1.000
++1.000
++1.000
++1.000
+
++0.439
++1.000
++1.000
++1.000
+
++0.943
++0.139
++0.139
++0.139
+
+7.1
+
+Full-Window Decoupling on 2 × 2, 3 × 2, and 3 × 3
+
+Table 2 summarizes the 15-point sweep on 2×2 (g ∈ [0.05, 2.50]), while Table 3 compares Spearman
+rank correlations on v1’s truncated window (g ≥ 0.50, n = 9) against the full two-phase window
+alg (Γ
+(n = 15). On the full window, the gauge-invariant loop-algebra error Erec
+2×2 ) and coherence
+−1
+deficit ∆Scoh retain exact monotonicity with χ(2, 2) (ρ = +1.000) while decoupling completely
+from the inverse spectral gap (ρ = +0.139). Conversely, the contractible dual-plaquette error
+dual (1) decouples from χ(2, 2)−1 (ρ = +0.439) and tracks ∆(g)−1 (ρ = +0.943). On the 3 × 3
+Erec
+open lattice (dim Hphys = 512, where both the inner 4-link star and 12 exterior links are traced out
+alg again converges sharply to 1 ln 2 at g = 0.05 (W = 0.99998,
+around an interior 8-link ring), Erec
+2
+alg
+Ialg = ∆Scoh = 0.69313, Erec = 0.34655 ≥ Ebnd = 0.34327) and decays monotonically to 0 at
+g = 2.0.
+
+7.2
+
+Fixed-Coupling Equal-Perimeter Geometry Separation on 4 × 3
+
+To break the coupling–gap degeneracy even at a single fixed coupling g (where ∆(g) is literally
+constant), we compare rectangular closed loops of identical perimeter P = 2(rx + ry ) and strictly
+different enclosed areas A = rx ry on the 4 × 3 open lattice (dim Hphys = 4096, Lean: equal_
+perimeter_area_separation_geometries): 3 × 1 (P = 8, A = 3) vs. 2 × 2 (P = 8, A = 4), and
+4 × 1 (P = 10, A = 4) vs. 3 × 2 (P = 10, A = 6). Table 4 and Figure 4(a) reveal two clean
+structural facts:
+1. Pure quantum loop coherence ∆Scoh (Γ) exhibits strict equal-perimeter area
+suppression: At fixed g = 1.00 (∆ = 7.50112), increasing area from A = 3 to A = 4 at
+fixed P = 8 drops ∆Scoh by 2.94× (0.005186 → 0.001766), and increasing area from A = 4
+to A = 6 at fixed P = 10 drops ∆Scoh by 13.3× (0.001555 → 0.000117).
+2. Importance of the additive decomposition (24): For height-one loops (3 × 1, 4 × 1), the
+opposite arcs A and C are separated by only a single link (ry = 1), producing a substantial
+13
+
+Table 4: Fixed-coupling equal-perimeter geometry sweep on the 4 × 3 open lattice (dim Hphys =
+4096), where ∆(g) is held strictly constant across all four loops within each block.
+∆Scoh (Γ)
+
+3 × 1 (P = 8, A = 3)
+2 × 2 (P = 8, A = 4)
+g = 0.60 (∆ = 3.5183)
+4 × 1 (P = 10, A = 4)
+3 × 2 (P = 10, A = 6)
+
+0.387264
+0.308388
+0.278993
+0.168760
+
+0.172113
+0.127260
+0.113686
+0.060204
+
+0.086966 0.059799 0.019899
+0.001585 0.031512 0.012336
+0.111089 0.049914 0.010027
+0.001803 0.013905 0.003599
+
+3 × 1 (P = 8, A = 3)
+2 × 2 (P = 8, A = 4)
+g = 1.00 (∆ = 7.5011)
+4 × 1 (P = 10, A = 4)
+3 × 2 (P = 10, A = 6)
+
+0.021432
+0.007389
+0.006245
+0.000753
+
+0.005186
+0.001766
+0.001555
+0.000117
+
+0.053954 0.012380 0.000057
+0.000090 0.000542 0.000007
+0.074996 0.013772 0.000005
+0.000077 0.000044 0.000000
+
+Loop (P, A)
+
+4 × 101
+
+10−2
+10−3
+3 × 1 (P = 8, A = 3)
+2 × 2 (P = 8, A = 4)
+4 × 1 (P = 10, A = 4)
+3 × 2 (P = 10, A = 6)
+
+10−4
+10−5
+
+0.4
+
+0.5
+
+2 × 101
+
+101
+6 × 100
+4 × 100
+
+0.6
+
+0.7
+0.8
+0.9
+1.0
+1.1
+1.2
+Fixed coupling g (fixed Δ(g) per vertical slice)
+
+Ebnd
+
+Exact Δ2(g) = Δ2( 21g )
+ED 8 × 8 eigenvalues
+Self-dual gc = 1/√ 2 , Δmin = √ 64 − 32√ 2
+Dual pair g = 1/2 ↔ g = 1 (Δ = 5.8945)
+
+3 × 101
+
+10−1
+
+Icl
+
+(b) 2 × 2 periodic torus 2: exact Kramers--Wannier duality
+
+(a) 4 × 3 lattice: equal-perimeter area separation at fixed g
+
+Torus spectral gap Δ2(g)
+
+100
+
+Quantum loop coherence ΔScoh(Γ)
+
+alg
+Erec
+(Γ)
+
+⟨WΓ ⟩
+
+Fixed g (∆)
+
+10−1
+
+100
+
+Coupling g (log scale)
+
+Figure 4: (a) Fixed-coupling equal-perimeter geometry sweep on 4 × 3 (dim Hphys = 4096),
+separating 3 × 1 vs. 2 × 2 (P = 8) and 4 × 1 vs. 3 × 2 (P = 10) at constant ∆(g). (b) Exact
+Kramers–Wannier spectral self-duality on the 2 × 2 periodic
+torus T2 (Theorem 6.1), confirming
+q
+√
+√
+∆T2 (g) = ∆T2 (1/(2g)) to 10−14 with minimum ∆min = 64 − 32 2 at gc = 1/ 2.
+short-range classical electric CMI Icl (0.0750 for 4 × 1 at g = 1.00) that dominates total
+alg in the deep confined phase unless r ≥ 2 or one isolates the quantum coherence deficit
+Erec
+y
+∆Scoh (Γ) directly.
+
+8
+
+Formal Verification in Lean 4.36.0 and Zero-Float Python
+
+Every algebraic, combinatorial, and rational theorem core in Theorems 2.1–6.1 is formally machinechecked in standalone zero-Mathlib Lean 4.36.0 (leanprover/lean4:v4.36.0) compiled with
+-DwarningAsError=true, zero sorry, zero warnings, and zero native_decide. Running lake env
+lean lean/AuditAxioms.lean audits all 45 headline declarations across five modules (Table 5)
+and confirms that every axiom lies strictly within Lean’s standard logical kernel [propext,
+Classical.choice, Quot.sound].
+Independently, src/exact_verify.py re-verifies all five theorem suites using exclusively exact fractions.Fraction and sympy.Rational arithmetic, guarded by
+src/ast_zero_float_audit.py (enforcing 0 float literals, 0 float() casts, and 0 floating-point
+library imports across src/ and tests/), passing 6/6 tests under pytest -v -W error tests/.
+Exact reproduction commands are:
+lake build && lake env lean lean/AuditAxioms.lean
+python3 src/ast_zero_float_audit.py && python3 src/exact_verify.py
+14
+
+Table 5: Cross-reference of manuscript theorems to the 45 audited standalone zero-Mathlib
+Lean 4.36.0 declarations (lean/AuditAxioms.lean; 0 sorry, 0 native_decide).
+Lean Module
+
+Count Audited Headline Declarations
+
+PlaquetteDualityAndCombinatorics
+
+12
+
+euler_open_grid_exact, physical_qubit_count_open_grid, interior_
+plus_boundary_eq_links, benchmark_lattice_dimensions, d2_satisfies_
+all_gauss_laws, d2_injective_2x2, global_star_product_identity_2x2,
+link_weight_equals_dual_ising_energy, weight_spectrum_2x2_exact,
+single_plaquette_charpoly, single_plaquette_wilson_identity, two_
+plaquette_antisymmetric_exact_eigenstate
+
+PerturbationAndCreutzAreaLaw
+
+9
+
+sc_rspt_order1_exact–sc_rspt_order4_exact, sc_wilson_leading_
+coefficients_exact, sc_creutz_prefactor_five_fourteenths, wc_rspt_
+orders_1_2_3_exact, wc_wilson_and_creutz_seven_fourths, asymptotic_
+gap_unimodality_bound
+
+SharedVertexAndPrescriptionDichotomy
+
+6
+
+shared_vertex_gauss_lock_2x2, ehs_2x2_exact_fiber_structure, ehs_
+2x2_exact_cmi_and_petz_squared_fidelity, opposite_corners_3x2_
+disjoint_plaquette_support, opposite_corners_3x2_exact_plaquette_
+partition, dual_product_state_zero_cmi_both_limits
+
+UniversalLoopAlgebraPetzBounds
+
+10
+
+block_2x2_discriminant_identity, block_2x2_cauchy_schwarz_squared_
+identity, block_2x2_variational_fidelity_upper_bound, jensen_sqrt_
+concavity_identity, jensen_sqrt_subadditivity_step, quadratic_
+fidelity_deficit_bound, exact_saturation_at_unit_wilson_loop, lw_
+ring_2x2_vertex_disjoint_and_wilson_support, lw_ring_2x2_exact_
+two_element_inner_kernel, lw_ring_2x2_outer_B_determines_s_
+uniquely
+
+TorusSelfDualityAndScopeLedger
+
+8
+
+torus_2x2_plaquette_redundancy_and_weights, torus_2x2_4x4_
+charpoly_exact, torus_2x2_kramers_wannier_self_duality, torus_2x2_
+concrete_duality_half_and_one, torus_2x2_self_dual_minimum_exact,
+torus_2x2_min_gap_minimal_polynomial, torus_2x2_min_gap_rational_
+bracket, equal_perimeter_area_separation_geometries
+
+pytest -v -W error tests/
+python3 scripts/run_ed_benchmarks.py
+python3 scripts/generate_figures.py
+
+9
+
+Scope, Limitations, and Version-1-to-Version-2 Audit Ledger
+
+We state explicit scope boundaries to avoid any overclaim:
+1. Finite-lattice scope: While Theorem 5.1 holds unconditionally on every finite (2 + 1)D Z2
+lattice of arbitrary size Lx × Ly , our ED benchmarks cover 2 × 2 through 4 × 3 open lattices
+and the 2 × 2 periodic torus. We make no numerical extrapolation to the thermodynamic
+critical coupling gc∞ of the (2 + 1)D Z2 gauge transition (3D Ising universality class) and no
+continuum Yang–Mills confinement claim.
+2. Pure Z2 gauge theory without dynamical matter: Adding dynamical Z2 matter fields
+(Fradkin–Shenker gauge–Higgs coupling [10]) introduces string breaking so that Wilson loops
+obey a perimeter law everywhere and the Fredenhagen–Marcu order parameter replaces
+χ(R, T ). Note, however, that Theorem 5.1’s algebraic inequality (22)–(25) remains valid
+verbatim for any gauge-invariant state |ψ⟩ even in the presence of matter, since its proof
+uses only the algebra Minv
+Γ .
+3. Lower vs. upper bounds on recovery error: Theorem 5.1 proves a sharp lower bound
+alg (Γ) in terms of ⟨W ⟩, which rules out good recoverability whenever ⟨W ⟩ = Ω(1).
+on Erec
+Γ
+Γ
+alg (Γ) can remain larger than E
+Conversely, in the confined phase (⟨WΓ ⟩ ≪ 1), total Erec
+bnd if
+the separating buffer B is narrow (ry = 1) due to classical electric CMI Icl (as observed for
+3 × 1 and 4 × 1 in Table 4); isolating the Wilson-loop signal therefore requires either ry ≥ 2
+or measuring ∆Scoh (Γ) directly.
+15
+
+4. Version-1-to-Version-2 revision ledger: Version 1’s raw 2 × 2 numbers (E0 , χ(2, 2), and
+EHS (1) ≈ 0.37 at g = 0.5) are fully reproduced and explained, while three preliminary
+Erec
+framings are retired or corrected: (i) v1’s truncated-window lock (ρ = +1 for both χ−1 and
+∆−1 on g ≥ 0.5) is resolved by extending to g ∈ [0.05, 2.5] and by fixed-coupling geometry
+sweeps; (ii) v1’s heuristic trace-renormalized regularized EHS map is replaced by exact
+support-projected CPTP Petz maps and the gauge-invariant loop algebra Minv
+Γ ; (iii) v1’s
+unattributed prescription sensitivity is traced to the exact shared-vertex GHZ-4 artifact on
+2 × 2 versus vertex-disjoint decoupling on 3 × 2.
+
+References
+[1] Horacio Casini, Marina Huerta, Javier M. Magán, and Diego Pontello. Entropic order
+parameters for the phases of QFT. Journal of High Energy Physics, 2021(4):277, 2021.
+[2] Horacio Casini, Marina Huerta, and José Alejandro Rosabal. Remarks on entanglement
+entropy for gauge fields. Physical Review D, 89(8):085012, 2014.
+[3] Michael Creutz. Monte Carlo study of quantized SU (2) gauge theory. Physical Review D,
+21(8):2308–2315, 1980.
+[4] William Donnelly. Decomposition of entanglement entropy in lattice gauge theory. Physical
+Review D, 85(8):085004, 2012.
+[5] Lluis Eriksson. Algebraic entropy, center-choice dependence, and conditional mutual information in finite-dimensional lattice gauge subalgebras: Exact sector factorizations, scaling laws,
+and formally verified bounds. AIRR.SCIENCE record ARR-2026-7R7V1N2Y1K877A8T,
+2026.
+[6] Lluis Eriksson. Operational signatures of criticality from Petz recovery: Exact collar-length
+calculus, direction asymmetry, and fixed-target TFIM scaling. AIRR.SCIENCE record
+ARR-2026-2VT5B14BC88EG9TD, 2026.
+[7] Lluis Eriksson. Petz recoverability versus Wilson-loop diagnostics in 2+1d Z2 lattice gauge
+theory: Benchmarks by exact diagonalization and tensor-network ladders. AIRR.SCIENCE
+record ARR-2026-29YZ0PQA699GV8T9, 2026.
+[8] Lluis Eriksson. Recoverability length scales and Wilson loops in lattice gauge theories:
+Protocol, definitions, and conjectural links to confinement diagnostics. AIRR.SCIENCE
+record ARR-2026-4P264G2DC08DTTKP, 2026.
+[9] Omar Fawzi and Renato Renner. Quantum conditional mutual information and approximate
+Markov chains. Communications in Mathematical Physics, 340(2):575–611, 2015.
+[10] Eduardo Fradkin and Stephen H. Shenker. Phase diagrams of lattice gauge theories with
+Higgs fields. Physical Review D, 19(12):3682–3697, 1979.
+[11] Marius Junge, Renato Renner, David Sutter, Mark M. Wilde, and Andreas Winter. Universal
+recovery maps and approximate sufficiency of quantum relative entropy. Annales Henri
+Poincaré, 19(10):2955–2978, 2018.
+[12] Alexei Kitaev and John Preskill. Topological entanglement entropy. Physical Review Letters,
+96(11):110404, 2006.
+[13] John B. Kogut. An introduction to lattice gauge theory and spin systems. Reviews of Modern
+Physics, 51(4):659–713, 1979.
+
+16
+
+[14] Michael Levin and Xiao-Gang Wen. Detecting topological order in a ground state wave
+function. Physical Review Letters, 96(11):110405, 2006.
+[15] Dénes Petz. Sufficient subalgebras and the relative entropy of states of a von Neumann
+algebra. Communications in Mathematical Physics, 105(1):123–131, 1986.
+[16] Franz J. Wegner. Duality in generalized Ising models and phase transitions without local
+order parameters. Journal of Mathematical Physics, 12(10):2259–2272, 1971.
+
+17
+
+

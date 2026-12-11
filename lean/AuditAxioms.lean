@@ -1,0 +1,51 @@
+import PlaquetteDualityAndCombinatorics
+import PerturbationAndCreutzAreaLaw
+import SharedVertexAndPrescriptionDichotomy
+import UniversalLoopAlgebraPetzBounds
+import TorusSelfDualityAndScopeLedger
+
+#print axioms Z2LGT.euler_open_grid_exact
+#print axioms Z2LGT.physical_qubit_count_open_grid
+#print axioms Z2LGT.interior_plus_boundary_eq_links
+#print axioms Z2LGT.benchmark_lattice_dimensions
+#print axioms Z2LGT.d2_satisfies_all_gauss_laws
+#print axioms Z2LGT.d2_injective_2x2
+#print axioms Z2LGT.global_star_product_identity_2x2
+#print axioms Z2LGT.link_weight_equals_dual_ising_energy
+#print axioms Z2LGT.weight_spectrum_2x2_exact
+#print axioms Z2LGT.single_plaquette_charpoly
+#print axioms Z2LGT.single_plaquette_wilson_identity
+#print axioms Z2LGT.two_plaquette_antisymmetric_exact_eigenstate
+#print axioms Z2LGT.sc_rspt_order1_exact
+#print axioms Z2LGT.sc_rspt_order2_exact
+#print axioms Z2LGT.sc_rspt_order3_exact
+#print axioms Z2LGT.sc_rspt_order4_exact
+#print axioms Z2LGT.sc_wilson_leading_coefficients_exact
+#print axioms Z2LGT.sc_creutz_prefactor_five_fourteenths
+#print axioms Z2LGT.wc_rspt_orders_1_2_3_exact
+#print axioms Z2LGT.wc_wilson_and_creutz_seven_fourths
+#print axioms Z2LGT.asymptotic_gap_unimodality_bound
+#print axioms Z2LGT.shared_vertex_gauss_lock_2x2
+#print axioms Z2LGT.ehs_2x2_exact_fiber_structure
+#print axioms Z2LGT.ehs_2x2_exact_cmi_and_petz_squared_fidelity
+#print axioms Z2LGT.opposite_corners_3x2_disjoint_plaquette_support
+#print axioms Z2LGT.opposite_corners_3x2_exact_plaquette_partition
+#print axioms Z2LGT.dual_product_state_zero_cmi_both_limits
+#print axioms Z2LGT.block_2x2_discriminant_identity
+#print axioms Z2LGT.block_2x2_cauchy_schwarz_squared_identity
+#print axioms Z2LGT.block_2x2_variational_fidelity_upper_bound
+#print axioms Z2LGT.jensen_sqrt_concavity_identity
+#print axioms Z2LGT.jensen_sqrt_subadditivity_step
+#print axioms Z2LGT.quadratic_fidelity_deficit_bound
+#print axioms Z2LGT.exact_saturation_at_unit_wilson_loop
+#print axioms Z2LGT.lw_ring_2x2_vertex_disjoint_and_wilson_support
+#print axioms Z2LGT.lw_ring_2x2_exact_two_element_inner_kernel
+#print axioms Z2LGT.lw_ring_2x2_outer_B_determines_s_uniquely
+#print axioms Z2LGT.torus_2x2_plaquette_redundancy_and_weights
+#print axioms Z2LGT.torus_2x2_4x4_charpoly_exact
+#print axioms Z2LGT.torus_2x2_kramers_wannier_self_duality
+#print axioms Z2LGT.torus_2x2_concrete_duality_half_and_one
+#print axioms Z2LGT.torus_2x2_self_dual_minimum_exact
+#print axioms Z2LGT.torus_2x2_min_gap_minimal_polynomial
+#print axioms Z2LGT.torus_2x2_min_gap_rational_bracket
+#print axioms Z2LGT.equal_perimeter_area_separation_geometries

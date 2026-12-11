@@ -1,0 +1,44 @@
+name: Formal Verification CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  lean4-and-zero-float-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+
+      - name: Build Lean 4.36.0 project (-DwarningAsError=true) and audit all 45 axioms
+        run: |
+          lake build
+          lake env lean lean/AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          test "$(wc -l < audit_out.txt)" -eq 45
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" audit_out.txt; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install exact verification dependencies
+        run: python3 -m pip install --upgrade pip sympy pytest
+
+      - name: AST zero-float audit, exact rational/SymPy suite, and pytest -W error
+        run: |
+          python3 src/ast_zero_float_audit.py
+          python3 src/exact_verify.py
+          pytest -v -W error tests/

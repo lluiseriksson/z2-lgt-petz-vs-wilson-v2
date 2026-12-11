@@ -1,0 +1,40 @@
+name = "z2-lgt-petz-vs-wilson"
+version = "2.0.0"
+defaultTargets = [
+  "PlaquetteDualityAndCombinatorics",
+  "PerturbationAndCreutzAreaLaw",
+  "SharedVertexAndPrescriptionDichotomy",
+  "UniversalLoopAlgebraPetzBounds",
+  "TorusSelfDualityAndScopeLedger",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "PlaquetteDualityAndCombinatorics"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PerturbationAndCreutzAreaLaw"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SharedVertexAndPrescriptionDichotomy"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "UniversalLoopAlgebraPetzBounds"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TorusSelfDualityAndScopeLedger"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

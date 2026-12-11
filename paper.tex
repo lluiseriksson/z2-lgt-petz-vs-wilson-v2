@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.6cm,right=2.2cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\newcommand{\lean}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!55!black,
+  pdftitle={Petz Recoverability Versus Wilson-Loop Diagnostics in (2+1)D Z2 Lattice Gauge Theory: Exact Plaquette Duality, Universal Loop-Algebra Obstructions, and Formally Verified Bounds},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hphys}{\mathcal{H}_{\mathrm{phys}}}
+\newcommand{\Hlink}{\mathcal{H}_{\mathrm{link}}}
+\newcommand{\Hdual}{\mathcal{H}_{\mathrm{dual}}}
+\newcommand{\Minv}{\mathcal{M}^{\mathrm{inv}}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\Erec}{E_{\mathrm{rec}}}
+\newcommand{\Petz}{\mathcal{P}}
+\newcommand{\artanh}{\operatorname{artanh}}
+
+\title{\textbf{Petz Recoverability Versus Wilson-Loop Diagnostics in $(2+1)$D $\mathbb{Z}_2$ Lattice Gauge Theory: Exact Plaquette Duality, Universal Loop-Algebra Obstructions, and Formally Verified Bounds}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Östersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 11, 2026 \quad (Version 2 of \texttt{ARR-2026-2KDX6T0J7Y9348TM})}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained analytical, formally verified, and exact-diagonalization (ED) reconstruction of \texttt{ARR-2026-2KDX6T0J7Y9348TM} (v2), resolving the prescription sensitivity and confinement-versus-gap degeneracy left open by the preliminary small-lattice benchmark.
+For the $(2+1)$D Wegner--Kogut--Susskind $\Ztwo$ lattice gauge theory $H(g) = -g\sum_{\ell\in E} X_\ell - g^{-1}\sum_{p\in P} B_p$ on finite planar open lattices $L_x \times L_y$, we first establish the exact unitary plaquette duality $H(g)\big|_{\Hphys} \cong H_{\mathrm{dual}}(g)$ onto an unconstrained $|P|$-qubit transverse-field Ising model with boundary longitudinal pinning $b_p$ ($\dim\Hphys = 2^{L_x L_y}$, $\sum_p b_p = 2(L_x+L_y)$), verified to $10^{-13}$ against full $4096$-dimensional link-space ED on $2\times 2$.
+Second, via exact rational Rayleigh--Schr\"odinger perturbation theory on $2\times 2$, we derive closed-form strong-coupling ($u = g^{-2}$) and weak-coupling ($v = g^2$) expansions for ground energy, Wilson loops, and the Creutz ratio: $\chi(2,2) = 2\ln g + \ln(14/5) + \frac{2369}{53760}g^{-4} + O(g^{-8})$ as $g\to\infty$ and $\chi(2,2) = \frac{7}{4}g^4 + 4g^6 + \frac{1}{2}g^8 + O(g^{10})$ as $g\to 0$. Because the spectral gap satisfies $\Delta(g) \sim 2/g$ ($g\to 0$) and $\Delta(g) \sim 8g$ ($g\to\infty$), $\Delta(g)^{-1}$ is unimodal while $\chi(2,2)^{-1}$ is strictly monotone; extending the coupling sweep from the v1 window $g\in[0.5,2.5]$ to $g\in[0.05,2.5]$ breaks the v1 Spearman $\rho=+1$ lock completely.
+Third, we prove a sharp prescription dichotomy: in the gauge-invariant dual-plaquette basis, Petz recovery error vanishes at both $g\to 0$ and $g\to\infty$ and tracks $\Delta(g)^{-1}$ ($\rho = +0.943$ vs.\ $\rho = +0.439$ with $\chi^{-1}$); in the link-space extended Hilbert space (EHS) on $2\times 2$, opposite-corner plaquettes share the central vertex $v_c$, inducing a $4$-level GHZ Gauss-law artifact with $I_{\mathrm{EHS}}\to 2\ln 2$, $F_{\mathrm{EHS}}\to 1/2$, and $E_{\mathrm{EHS}}\to \ln 2$ as $g\to 0$ (reproducing v1's $0.37$ at $g=0.5$ vs.\ $0.0012$ in the dual basis), whereas vertex-disjoint opposite corners on $3\times 2$ decouple identically at $g=0$ ($F_{\mathrm{EHS}}\to 1$).
+Fourth, on the gauge-invariant Haag-duality-violating closed-loop algebra $\Minv_\Gamma = \langle\{X_\ell\}_{\ell\in\Gamma}, W_\Gamma\rangle$ for any closed loop $\Gamma = A\sqcup B\sqcup C$ ($A,C\neq\emptyset$) on any finite lattice, we prove the unconditional universal recovery bound
+\begin{align*}
+  F\big(\rho_{\Minv_\Gamma}, (\mathcal{I}_A\otimes\mathcal{R})(\rho_{\Minv_{AB}})\big) &\le \sqrt{\frac{1+\sqrt{1-\langle W_\Gamma\rangle^2}}{2}}, \\
+  \Erec^{\mathrm{alg}}(\Gamma) &\ge -\frac{1}{2}\ln\!\left(\frac{1+\sqrt{1-\langle W_\Gamma\rangle^2}}{2}\right) \ge \frac{\langle W_\Gamma\rangle^2}{8}
+\end{align*}
+for every gauge-invariant CPTP recovery map $\mathcal{R}:\Minv_B\to\Minv_{BC}$, alongside the exact decomposition $I_{\mathrm{alg}}(A:C|B) = I_{\mathrm{cl}}(X_A:X_C|X_B) + \Delta S_{\mathrm{coh}}(\Gamma)$ with $\Delta S_{\mathrm{coh}}(\Gamma)\ge \ln 2 - h_2\big((1+|\langle W_\Gamma\rangle|)/2\big)$. Both bounds saturate simultaneously at $g\to 0$ ($F=1/\sqrt{2}$, $I_{\mathrm{alg}}=\ln 2$) on $2\times 2$ outer and $3\times 3$ bulk rings, achieving full-window Spearman $\rho=+1.000$ with $\chi(2,2)^{-1}$ vs.\ $\rho=+0.139$ with $\Delta^{-1}$, and separating equal-perimeter areas ($3\times 1$ vs.\ $2\times 2$ at $P=8$; $4\times 1$ vs.\ $3\times 2$ at $P=10$) at fixed coupling on $4\times 3$ ($\dim\Hphys=4096$).
+Fifth, on the $2\times 2$ periodic torus $\mathbb{T}^2$, we prove exact Kramers--Wannier spectral self-duality $H_{\mathbb{T}^2}(g)\sim H_{\mathbb{T}^2}(1/(2g))$ with closed-form characteristic polynomial $\lambda^4(\lambda^4-(64g^2+16g^{-2})\lambda^2+512)$ and exact gap minimum $\Delta_{\min}=\sqrt{64-32\sqrt{2}}$ at $g_c=1/\sqrt{2}$.
+All $45$ algebraic, combinatorial, and rational theorem cores are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, $0$ \texttt{sorry}, axioms strictly within \texttt{[propext,} \texttt{Classical.choice,} \texttt{Quot.sound]}), paired with an AST-audited zero-float Python/SymPy suite ($5/5$ suites, $6/6$ \texttt{pytest -W error}) and segregated reproducible ED scripts in public MIT repository \url{https://github.com/lluiseriksson/z2-lgt-petz-vs-wilson-v2}.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Audit of Version 1}\label{sec:intro}
+%======================================================================
+
+Whether quantum Markov recoverability---quantified by conditional mutual information (CMI) $I(A:C|B)$ and Petz recovery fidelity $F(\rho_{ABC}, \Petz_{B\to BC}(\rho_{AB}))$~\cite{Petz1986,FawziRenner2015,Junge2018}---provides a reliable diagnostic of confinement in lattice gauge theories is a subtle structural question~\cite{Kogut1979,Wegner1971,Donnelly2012,CasiniHuertaRosabal2014}. Unlike unconstrained spin chains, a lattice gauge theory enforces local Gauss-law constraints $G_v = +1$ at every vertex $v$, preventing a naive tensor-product factorization of the physical Hilbert space $\Hphys$ across link regions and introducing both center-choice dependence~\cite{CasiniHuertaRosabal2014} and topological obstructions tied to Haag-duality violation on non-simply-connected regions~\cite{LevinWen2006,KitaevPreskill2006,CasiniHuerta2021}.
+
+Version~1 of this record (\texttt{ARR-2026-2KDX6T0J7Y9348TM}, historical January--August 2026 small-lattice benchmark; consolidated for ladder tensor networks in \texttt{ARR-2026-29YZ0PQA699GV8T9}~\cite{Eriksson2026Consolidated} and preceded by the protocol note \texttt{ARR-2026-4P264G2DC08DTTKP}~\cite{Eriksson2026Protocol}) tested whether a fixed-collar regularized Petz recovery error $\Erec^{\mathrm{Petz}}(w=1)$ correlates with the inverse Creutz ratio $\sigma_{\mathrm{eff}}^{-1} = \chi(2,2)^{-1}$ on open $2\times 2$ and $2\times 3$ plaquette lattices. While the preliminary study established a monotone rank correlation across $g\in[0.5,2.5]$ ($\rho=+1.00$), its own revisions and subsequent internal audit exposed four fundamental obstructions that remained unresolved:
+\begin{enumerate}
+  \item \textbf{Confinement-versus-gap degeneracy (v1 Remark 3.2):} On the tested window $g\in[0.5,2.5]$, the inverse spectral gap $\Delta(g)^{-1}$ also achieved $\rho=+1.00$ with $\Erec^{\mathrm{Petz}}(w=1)$, making it impossible to separate confinement physics from generic correlation-length growth.
+  \item \textbf{Five-order-of-magnitude prescription sensitivity (v1 Remark 3.3):} Re-implementing the link ordering and embedding reproduced $E_0$, $\chi(2,2)$, and $\langle G_v\rangle\simeq 1$ to $<1\%$, yet yielded $\Erec^{\mathrm{Petz}}(1)\sim 10^{-5}$ at $2\times 2, g=0.5$ versus v1 Table~1's $0.37$, and failed to replicate v1's $2\times 3$ buffer saturation.
+  \item \textbf{Non-CPTP regularization and absence of exact gauge-invariant theorems:} Trace-renormalizing a $\delta=10^{-12}$-regularized Petz map on an ad-hoc extended Hilbert space (EHS) broke data-processing monotonicity and obscured the exact algebraic structure of the gauge-invariant observables.
+  \item \textbf{Unexamined weak-coupling ($g\ll 1$) and periodic-torus ($\mathbb{T}^2$) structure:} Truncating the coupling sweep at $g\ge 0.5$ omitted the deconfined toric-code regime $g\to 0$, where topological entanglement entropy $\gamma = \ln 2$ and exact closed-loop non-recoverability emerge.
+\end{enumerate}
+
+This Version~2 reconstruction resolves all four obstructions rigorously and self-containedly. Unlike companion studies focused on abstract finite-dimensional $*$-subalgebra centers (\nolinkurl{ARR-2026-7R7V1N2Y1K877A8T}~\cite{Eriksson2026AlgebraicCenter}) or 1D transverse-field Ising criticality (\nolinkurl{ARR-2026-2VT5B14BC88EG9TD}~\cite{Eriksson2026TFIM}), the present work is dedicated strictly to the $(2+1)$D $\Ztwo$ Wegner--Kogut--Susskind lattice gauge theory. Our five main contributions are:
+\begin{itemize}
+  \item \textbf{Exact open-boundary plaquette duality (\Cref{sec:duality}, Theorem~\ref{thm:duality}):} Exact unitary equivalence between $H(g)\big|_{\Hphys}$ ($\dim 2^{|P|}$) and a 2D dual Ising model with explicit boundary pinning $b_p$, enabling exact lifting $V:\Hdual\hookrightarrow\Hlink$ with $\langle G_v\rangle = 1$ identically and exact ED up to $4\times 3$ ($\dim\Hphys = 4096$ vs.\ $\dim\Hlink = 2^{31}$).
+  \item \textbf{Exact rational perturbation series \& Creutz area law (\Cref{sec:rspt}, Theorem~\ref{thm:rspt}):} Exact strong- and weak-coupling expansions on $2\times 2$, yielding $\chi(2,2) = 2\ln g + \ln(14/5) + \frac{2369}{53760}g^{-4}+O(g^{-8})$ ($g\to\infty$) and $\chi(2,2) = \frac{7}{4}g^4 + 4g^6 + \frac{1}{2}g^8 + O(g^{10})$ ($g\to 0$), proving analytically why $\Delta(g)^{-1}$ is unimodal around $g\approx 1/2$ and why v1's truncated window $g\ge 0.5$ masked the separation.
+  \item \textbf{Shared-vertex GHZ-4 artifact \& prescription dichotomy (\Cref{sec:prescription}, Theorem~\ref{thm:prescription}):} Proof that $2\times 2$ link-EHS opposite corners form an exact $4$-level GHZ state at $g=0$ ($I_{\mathrm{EHS}}=2\ln 2$, $F_{\mathrm{EHS}}=1/2$, $\Erec=\ln 2$) because they share the central vertex $v_c$, explaining v1's $0.37$ at $g=0.5$ versus $0.0012$ in the dual basis, while vertex-disjoint corners on $3\times 2$ factorize identically at $g=0$.
+  \item \textbf{Universal sharp Wilson-loop lower bound on gauge-invariant loop-algebra Petz recovery (\Cref{sec:loop_algebra}, Theorem~\ref{thm:loop_bound}):} An unconditional, parameter-free upper bound on Uhlmann recovery fidelity and lower bound on recovery error across \emph{all} CPTP maps $\mathcal{R}:\Minv_B\to\Minv_{BC}$ on any closed loop $\Gamma = A\sqcup B\sqcup C$ in any finite $(2+1)$D $\Ztwo$ lattice, plus the exact additive CMI decomposition $I_{\mathrm{alg}} = I_{\mathrm{cl}} + \Delta S_{\mathrm{coh}}$ and exact saturation at $g\to 0$.
+  \item \textbf{Periodic-torus $\mathbb{T}^2$ Kramers--Wannier self-duality \& fixed-coupling geometry benchmarks (\Cref{sec:torus,sec:ed}, Theorem~\ref{thm:torus}):} Exact $8\times 8$ and $4\times 4$ spectral solution of the $2\times 2$ torus with self-duality $g\leftrightarrow 1/(2g)$ and $\Delta_{\min}=\sqrt{64-32\sqrt{2}}$ at $g_c=1/\sqrt{2}$, paired with reproducible ED sweeps across $2\times 2$, $3\times 2$, $3\times 3$, and $4\times 3$ (fixed-coupling equal-perimeter area separation).
+\end{itemize}
+All $45$ exact algebraic, combinatorial, and rational theorem cores are formally verified in standalone zero-Mathlib Lean~4.36.0 (\Cref{sec:verification}). We make no unproved thermodynamic-limit or continuum confinement claim; all finite-size scope boundaries are explicitly stated in \Cref{sec:scope}.
+
+%======================================================================
+\section{Model, Exact Plaquette Duality, and \texorpdfstring{$D_4$}{D4} Reduction}\label{sec:duality}
+%======================================================================
+
+Let $G=(V,E,P)$ be the planar square cell complex of an open $L_x \times L_y$ plaquette lattice ($L_x,L_y\ge 1$), with vertices $V = \{0,\dots,L_x\}\times\{0,\dots,L_y\}$, horizontal and vertical links $E$, and elementary plaquettes $P = \{0,\dots,L_x-1\}\times\{0,\dots,L_y-1\}$:
+\[
+  |V| = (L_x+1)(L_y+1), \qquad |E| = L_x(L_y+1) + L_y(L_x+1), \qquad |P| = L_x L_y.
+\]
+Assign one qubit to each link $\ell\in E$, giving the link Hilbert space $\Hlink = (\mathbb{C}^2)^{\otimes |E|}$ with Pauli operators $X_\ell, Z_\ell$. The Wegner--Kogut--Susskind $(2+1)$D $\Ztwo$ Hamiltonian~\cite{Wegner1971,Kogut1979} is
+\begin{equation}\label{eq:H_LGT}
+  H(g) = -g \sum_{\ell\in E} X_\ell - \frac{1}{g} \sum_{p\in P} B_p, \qquad B_p = \prod_{\ell\in\partial p} Z_\ell, \qquad g > 0,
+\end{equation}
+subject to the local Gauss-law constraints $G_v |\psi\rangle = +|\psi\rangle$ for all $v\in V$, where $G_v = \prod_{\ell\ni v} X_\ell$. Every $G_v$ commutes with $H(g)$ and with all $G_{v'}$, and satisfies the single global redundancy $\prod_{v\in V} G_v = I$ because each link has two endpoints. The gauge-invariant physical subspace is
+\[
+  \Hphys = \big\{ |\psi\rangle \in \Hlink : G_v|\psi\rangle = |\psi\rangle\;\;\forall v\in V \big\}.
+\]
+
+\begin{theorem}[Exact Open-Boundary Plaquette Duality and Isometry]\label{thm:duality}
+For every open planar lattice $L_x\times L_y$ ($L_x,L_y\ge 1$):
+\begin{enumerate}
+  \item[(a)] \emph{Dimension and Euler identity:} $|E| - (|V|-1) = |P| = L_x L_y$, so $\dim\Hphys = 2^{L_x L_y}$.
+  \item[(b)] \emph{Exact $\Ftwo$-homological isometry:} In the link $X$-basis ($X_\ell|x\rangle = (-1)^{x_\ell}|x\rangle$, $x\in\Ftwo^{|E|}$), $\Hphys$ is spanned by the $\Ztwo$ $1$-cycles $\ker(\partial_1)$. Because the planar grid is contractible ($H_1(G;\Ftwo)=0$), the plaquette boundary map $\partial_2:\Ftwo^{|P|}\to\Ftwo^{|E|}$, $\partial_2(s) = \bigoplus_{p\in P} s_p\,\partial p$, is an injective $\Ftwo$-linear isomorphism onto $\ker(\partial_1)$, inducing an exact unitary isometry $V:\Hdual = (\mathbb{C}^2)^{\otimes |P|}\xrightarrow{\sim}\Hphys\subset\Hlink$ via $V|s\rangle_{\mathrm{dual}} = |\partial_2(s)\rangle_{\mathrm{link}, X}$.
+  \item[(c)] \emph{Dual Ising Hamiltonian with boundary pinning:} Under $V$ (followed by a Hadamard rotation on every dual qubit mapping $\sigma_p^x\mapsto \tau_p^z$, $\sigma_p^z\mapsto \tau_p^x$), $B_p \mapsto \tau_p^z$ and $X_\ell$ maps to $\tau_{p_1}^x\tau_{p_2}^x$ on interior links $\ell\in E_{\mathrm{int}}$ shared by $p_1,p_2$ and to $\tau_p^x$ on boundary links $\ell\in E_{\mathrm{bdry}}$ belonging to a single plaquette $p$. Thus $H(g)\big|_{\Hphys}$ is unitarily equivalent to
+  \begin{equation}\label{eq:H_dual}
+    H_{\mathrm{dual}}(g) = -g\sum_{\langle p,q\rangle\in E_{\mathrm{int}}} \tau_p^x\tau_q^x - g\sum_{p\in P} b_p \tau_p^x - \frac{1}{g}\sum_{p\in P}\tau_p^z,
+  \end{equation}
+  where $b_p \in \{0,1,2,3,4\}$ counts exterior boundary edges of plaquette $p$, satisfying $|E_{\mathrm{int}}| + \sum_{p\in P} b_p = |E|$ and $\sum_{p\in P} b_p = 2(L_x+L_y)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Expanding $|V|=(L_x+1)(L_y+1)=L_x L_y + L_x + L_y + 1$ and $|E|=2L_x L_y + L_x + L_y$ yields $|E|+1 = |V|+|P|$, i.e.\ $|E|-(|V|-1)=|P|$. Since the connected planar graph $(V,E)$ has a spanning tree of $|V|-1$ edges, removing one redundant vertex relation leaves $|V|-1$ linearly independent parity checks in $\Ftwo^{|E|}$, so $\dim_{\Ftwo}\ker(\partial_1) = |E|-(|V|-1) = |P|$ and $\dim\Hphys = 2^{|P|}$.
+(b) Every plaquette boundary $\partial p$ meets each vertex in $0$ or $2$ edges, so $\partial_1\circ\partial_2 = 0$. If $\partial_2(s)=0$, starting from any exterior boundary link (which belongs to a unique plaquette $p$) forces $s_p=0$; inductively peeling plaquettes from the boundary proves $s=0$. Since $\dim_{\Ftwo}\Ftwo^{|P|} = \dim_{\Ftwo}\ker(\partial_1)$, $\partial_2$ is a bijection onto $\ker(\partial_1)$, making $V$ unitary onto $\Hphys$.
+(c) On $|s\rangle_{\mathrm{dual}}$, $B_p$ flips all four links of $\partial p$, sending $|\partial_2(s)\rangle\mapsto|\partial_2(s\oplus e_p)\rangle$, i.e.\ $V^\dagger B_p V = \sigma_p^x$. Meanwhile $X_\ell|\partial_2(s)\rangle = (-1)^{(\partial_2 s)_\ell}|\partial_2(s)\rangle$, where $(\partial_2 s)_\ell = s_{p_1}\oplus s_{p_2}$ if $\ell$ is shared by $p_1,p_2$ and $(\partial_2 s)_\ell = s_p$ if $\ell$ lies on the outer boundary of $p$. Conjugating by $\bigotimes_p H_p$ (Hadamard) sends $\sigma_p^x\mapsto \tau_p^z$ and $\sigma_p^z\mapsto\tau_p^x$, giving~\eqref{eq:H_dual}. Counting interior edges $|E_{\mathrm{int}}| = L_x(L_y-1)+L_y(L_x-1)$ and boundary edges $2(L_x+L_y)$ gives $|E_{\mathrm{int}}| + 2(L_x+L_y) = |E|$.
+\end{proof}
+
+\begin{remark}[Exact $1\times 1$, $2\times 1$, and $D_4$-Reduced $2\times 2$ Models]\label{rem:small_exact}
+Theorem~\ref{thm:duality} immediately solves the smallest open lattices in closed form:
+\begin{itemize}
+  \item \textbf{Single plaquette ($1\times 1$, $|E|=4, |P|=1$):} All four links are boundary links ($b_1=4$), so $H_{\mathrm{dual}}(g) = -4g\tau^x - g^{-1}\tau^z$. Its exact ground energy is $E_0(g) = -\sqrt{16g^2 + g^{-2}}$, spectral gap $\Delta(g) = 2\sqrt{16g^2+g^{-2}}$, and exact Wilson loop $\langle W(1,1)\rangle = (1+16g^4)^{-1/2}$ (Lean: \lean{single\_plaquette\_charpoly}, \lean{single\_plaquette\_wilson\_identity}).
+  \item \textbf{Two-plaquette ladder ($2\times 1$, $|E|=7, |P|=2$):} $H_{\mathrm{dual}}(g) = -g\tau_1^x\tau_2^x - 3g(\tau_1^x+\tau_2^x) - g^{-1}(\tau_1^z+\tau_2^z)$. Under plaquette swap $\tau_1\leftrightarrow\tau_2$, the antisymmetric state $(|01\rangle-|10\rangle)/\sqrt{2}$ is an exact eigenstate with eigenvalue $E_{\mathrm{odd}}(g) = +g$ independent of $1/g$ (Lean: \lean{two\_plaquette\_antisymmetric\_exact\_eigenstate}).
+  \item \textbf{$2\times 2$ open lattice ($|V|=9, |E|=12, |P|=4$):} The link space has $\dim\Hlink = 4096$, whereas $\dim\Hphys = 16$. Under the dihedral symmetry group $D_4$ of the $2\times 2$ square, the $16$ dual $X$-basis states partition into $6$ orbits of sizes $(1,4,4,2,4,1)$ with link Hamming weights $w(s) \in \{0,4,6,8,8,8\}$ (multiplicities $1,4,4,7$; Lean: \lean{link\_weight\_equals\_dual\_ising\_energy}, \lean{weight\_spectrum\_2x2\_exact}), reducing the ground-state sector to the exact $6\times 6$ symmetric matrix
+  \begin{equation}\label{eq:H6_D4}
+    H_6^{D_4}(g) = \begin{pmatrix}
+      -12g & -2/g & 0 & 0 & 0 & 0\\
+      -2/g & -4g & -2/g & -\sqrt{2}/g & 0 & 0\\
+      0 & -2/g & 0 & 0 & -2/g & 0\\
+      0 & -\sqrt{2}/g & 0 & 4g & -\sqrt{2}/g & 0\\
+      0 & 0 & -2/g & -\sqrt{2}/g & 4g & -2/g\\
+      0 & 0 & 0 & 0 & -2/g & 4g
+    \end{pmatrix}.
+  \end{equation}
+\end{itemize}
+Numerically, comparing $16\times 16$ exact diagonalization of $H_{\mathrm{dual}}(g)$ against $4096\times 4096$ penalty-enforced link-space Lanczos ($\Lambda=100$) at $g\in\{0.2,0.5,1.0,2.0\}$ confirms exact agreement $|\Delta E_0|\le 1.71\times 10^{-13}$ and $|\Delta\text{gap}|\le 1.95\times 10^{-13}$ (Table~\ref{tab:duality_check}).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Exact cross-check on the $2\times 2$ open lattice between $16$-dimensional dual plaquette ED ($H_{\mathrm{dual}}$) and $4096$-dimensional link-space sparse ED ($H_{\mathrm{link}}$, Gauss penalty $\Lambda=100$), confirming Theorem~\ref{thm:duality} to machine precision.}
+\label{tab:duality_check}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$g$ & $E_0^{\mathrm{dual}}$ & $E_0^{\mathrm{link}}$ & $|E_0^{\mathrm{dual}}-E_0^{\mathrm{link}}|$ & $\Delta^{\mathrm{dual}}(g)$ & $|\Delta^{\mathrm{dual}}-\Delta^{\mathrm{link}}|$ \\
+\midrule
+$0.2$ & $-20.07728098$ & $-20.07728098$ & $4.62\times 10^{-14}$ & $9.64023906$ & $1.95\times 10^{-13}$ \\
+$0.5$ & $-9.56601781$  & $-9.56601781$  & $4.44\times 10^{-14}$ & $4.32956829$ & $1.17\times 10^{-13}$ \\
+$1.0$ & $-12.49728552$ & $-12.49728552$ & $1.78\times 10^{-14}$ & $7.80004254$ & $3.55\times 10^{-15}$ \\
+$2.0$ & $-24.06247960$ & $-24.06247960$ & $1.71\times 10^{-13}$ & $15.96921169$ & $3.73\times 10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Exact Perturbation Expansions, Creutz Area Law, and Gap Decoupling}\label{sec:rspt}
+%======================================================================
+
+On the $2\times 2$ open lattice, the spatial Wilson loops enclosing $1\times 1$, $2\times 1$, $1\times 2$, and $2\times 2$ plaquettes are $W(1,1)=B_{00}$, $W(2,1)=B_{00}B_{10}$, $W(1,2)=B_{00}B_{01}$, and $W(2,2)=\prod_p B_p$, and the Creutz ratio~\cite{Creutz1980} is
+\begin{equation}\label{eq:creutz}
+  \sigma_{\mathrm{eff}}(g) := \chi(2,2) = -\ln\!\left(\frac{\langle W(2,2)\rangle\,\langle W(1,1)\rangle}{\langle W(2,1)\rangle\,\langle W(1,2)\rangle}\right).
+\end{equation}
+Using the exact $16$-dimensional dual representation of Theorem~\ref{thm:duality}, we compute both the strong-coupling ($u = g^{-2}\ll 1$) and weak-coupling ($v = g^2\ll 1$) Rayleigh--Schr\"odinger perturbation series in exact rational arithmetic.
+
+\begin{theorem}[Exact Strong- and Weak-Coupling Expansions and Gap Unimodality on $2\times 2$]\label{thm:rspt}
+For the $2\times 2$ open $\Ztwo$ lattice gauge theory~\eqref{eq:H_LGT}--\eqref{eq:H_dual}:
+\begin{enumerate}
+  \item[(a)] \emph{Strong coupling ($g\gg 1$, $u=g^{-2}$):} Writing $H_{\mathrm{dual}}(g) = g(H_0^{\mathrm{sc}} + u V_{\mathrm{sc}})$ in the dual $X$-basis ($H_0^{\mathrm{sc}}|s\rangle = -(12-2w(s))|s\rangle$, $V_{\mathrm{sc}} = -\sum_p \sigma_p^x$), the exact ground energy, Wilson loops, and Creutz ratio satisfy
+  \begin{align}
+    \frac{E_0(g)}{g} &= -12 - \frac{1}{2}u^2 + \frac{1}{384}u^4 + \frac{17}{147456}u^6 + O(u^8), \label{eq:Esc}\\
+    \langle W(1,1)\rangle &= \frac{1}{4}u - \frac{1}{384}u^3 - \frac{17}{98304}u^5 + O(u^7), \label{eq:W11sc}\\
+    \langle W(2,1)\rangle &= \frac{7}{96}u^2 - \frac{47}{18432}u^4 - \frac{151}{14155776}u^6 + O(u^8), \label{eq:W21sc}\\
+    \langle W(2,2)\rangle &= \frac{35}{4608}u^4 - \frac{5569}{7077888}u^6 + O(u^8), \label{eq:W22sc}\\
+    \frac{\langle W(2,2)\rangle\langle W(1,1)\rangle}{\langle W(2,1)\rangle^2} &= \frac{5}{14}u - \frac{2369}{150528}u^3 + O(u^5), \label{eq:creutz_arg_sc}\\
+    \chi(2,2) &= 2\ln g + \ln\!\left(\frac{14}{5}\right) + \frac{2369}{53760\,g^4} + O(g^{-8}). \label{eq:chi_sc}
+  \end{align}
+  \item[(b)] \emph{Weak coupling ($g\ll 1$, $v=g^2$):} Writing $H_{\mathrm{dual}}(g) = g^{-1}(H_0^{\mathrm{wc}} + v V_{\mathrm{wc}})$ in the dual $Z$-basis ($H_0^{\mathrm{wc}} = -\sum_p \tau_p^z$, $V_{\mathrm{wc}} = -2\sum_p \tau_p^x - \sum_{\langle p,q\rangle}\tau_p^x\tau_q^x$), the exact ground energy, Wilson loops, and Creutz ratio satisfy
+  \begin{align}
+    g\,E_0(g) &= -4 - 9v^2 - 16v^3 - \frac{115}{8}v^4 + O(v^5), \label{eq:Ewc}\\
+    \langle W(1,1)\rangle &= 1 - \frac{9}{4}v^2 - 8v^3 - \frac{345}{32}v^4 + O(v^5), \label{eq:W11wc}\\
+    \langle W(2,1)\rangle &= 1 - \frac{17}{4}v^2 - 14v^3 - \frac{99}{8}v^4 + O(v^5), \label{eq:W21wc}\\
+    \langle W(2,2)\rangle &= 1 - 8v^2 - 24v^3 + 2v^4 + O(v^5), \label{eq:W22wc}\\
+    \chi(2,2) &= \frac{7}{4}g^4 + 4g^6 + \frac{1}{2}g^8 + O(g^{10}). \label{eq:chi_wc}
+  \end{align}
+  \item[(c)] \emph{Analytical explanation of v1 Remark 3.2:} Because the unperturbed first-excitation gaps satisfy $\Delta_{\mathrm{wc}}(g) = 2/g \to +\infty$ ($g\to 0$) and $\Delta_{\mathrm{sc}}(g) = 8g \to +\infty$ ($g\to\infty$), with asymptotic sum $\Delta_{\mathrm{wc}}(g)+\Delta_{\mathrm{sc}}(g) \ge 8$ minimized uniquely at $g = 1/2$, the inverse gap $\Delta(g)^{-1}$ is strictly unimodal on $(0,\infty)$ (peaking near $g_*\approx 0.49$, where $\Delta(0.5)=4.3296$), whereas $\chi(2,2)^{-1}$ decreases monotonically from $+\infty$ to $0$. Truncating the v1 sweep to $g\in[0.5,2.5]$ sampled exclusively the right wing $g\ge g_*$, artificially locking $\chi(2,2)^{-1}$ and $\Delta(g)^{-1}$ at Spearman $\rho=+1.00$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The non-degenerate ground state of $H_0^{\mathrm{sc}}$ is $|0\rangle$ with $E_0^{(0)} = -12$ and exact excitation denominators $\Delta_s^{\mathrm{sc}} = 2w(s) \in \{8, 12, 16\}$ for $s\ne 0$. Solving $(H_0^{\mathrm{sc}} - E_0^{(0)})|\psi^{(n)}\rangle = -V_{\mathrm{sc}}|\psi^{(n-1)}\rangle + \sum_{k=1}^{n-1} E_k |\psi^{(n-k)}\rangle$ with $\langle 0|\psi^{(n)}\rangle = \delta_{n0}$ recursively yields the exact integer-scaled perturbation vectors $|\psi^{(1)}\rangle$ (denominator $8$), $|\psi^{(2)}\rangle$ ($192$), $|\psi^{(3)}\rangle$ ($3072$), and $|\psi^{(4)}\rangle$ ($73728$), verified component-by-component in Lean~4 (\lean{sc\_rspt\_order1\_exact}--\lean{sc\_rspt\_order4\_exact}). Evaluating $\langle\psi|W|\psi\rangle/\langle\psi|\psi\rangle$ gives $c_{11}=1/4$, $c_{21}=7/96$, $c_{22}=35/4608$, and $c_{22}c_{11}/c_{21}^2 = 5/14$ (\lean{sc\_wilson\_leading\_coefficients\_exact}, \lean{sc\_creutz\_prefactor\_five\_fourteenths}); higher orders to $u^6$ are verified in zero-float SymPy (\texttt{src/exact\_verify.py}).
+(b) In the dual $Z$-basis, $H_0^{\mathrm{wc}}$ has non-degenerate ground state $|0000\rangle$ with $E_0^{(0)}=-4$ and denominators $2\,\mathrm{popcount}(s)$. Solving RSPT to order $v^4$ gives integer-scaled $|\phi^{(1)}\rangle$ (denominator $4$) and $|\phi^{(2)}\rangle$ ($8$), verified component-wise in Lean~4 (\lean{wc\_rspt\_orders\_1\_2\_3\_exact}). At order $v^2$, $\langle W_M\rangle = 1 - 2v^2\sum_{\mathrm{par}(s\wedge M)=1} (\phi_s^{(1)})^2 + O(v^3)$, yielding $d_{11}=9/4$, $d_{21}=17/4$, $d_{22}=8$, and leading Creutz coefficient $d_{22}+d_{11}-2d_{21}=7/4$ (\lean{wc\_wilson\_and\_creutz\_seven\_fourths}).
+(c) For any $g=p/q>0$, $2/g + 8g - 8 = 2(q-2p)^2/(pq) \ge 0$ with equality iff $g=1/2$ (\lean{asymptotic\_gap\_unimodality\_bound}). Thus $\Delta(g)$ diverges at both ends while remaining finite at $g=1/2$, forcing $\Delta(g)^{-1}$ to vanish at both $g\to 0$ and $g\to\infty$ whereas $\chi(2,2)^{-1}$ diverges as $\frac{4}{7}g^{-4}\to+\infty$ as $g\to 0$ and decays as $(2\ln g)^{-1}\to 0$ as $g\to\infty$.
+\end{proof}
+
+\Cref{fig:perturbation} demonstrates the agreement between~\eqref{eq:chi_sc}, \eqref{eq:chi_wc}, and exact diagonalization: at $g=0.10$, \eqref{eq:chi_wc} gives $0.000179$ (ED: $0.00018$); at $g=2.50$, \eqref{eq:chi_sc} gives $2.86333$ (ED: $2.86333$, exact to all five shown digits).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_perturbation_and_creutz_law.pdf}
+  \caption{Exact rational perturbation theory (Theorem~\ref{thm:rspt}) versus exact diagonalization on the $2\times 2$ open lattice. (a) Creutz ratio $\chi(2,2)$ matched by exact weak-coupling ($\frac{7}{4}g^4+4g^6+\frac{1}{2}g^8$) and strong-coupling ($2\ln g + \ln\frac{14}{5}+\frac{2369}{53760}g^{-4}$) series. (b) Spectral gap $\Delta(g)$ with weak ($2/g$) and strong ($8g$) asymptotes crossing at $g=1/2$, proving $\Delta(g)^{-1}$ is unimodal and breaking the truncated-window v1 degeneracy.}
+  \label{fig:perturbation}
+\end{figure}
+
+%======================================================================
+\section{Shared-Vertex Gauss-Law Artifact and Prescription Dichotomy}\label{sec:prescription}
+%======================================================================
+
+To resolve v1 Remark~3.3 (where $2\times 2$ opposite-corner Petz errors differed by orders of magnitude between Table~1's $0.37$ and the verification suite's $\sim 10^{-5}$ at $g=0.5$), we compare three well-defined reduced-state prescriptions on open lattices using the exact support-projected standard Petz recovery map~\cite{Petz1986}
+\begin{equation}\label{eq:petz_map}
+  \Petz_{B\to BC}(\rho_{AB}) := \big(I_A \otimes \rho_{BC}^{1/2}\big)\big(I_A \otimes \rho_B^{-1/2} \otimes I_C\big)\big(\rho_{AB}\otimes I_C\big)\big(I_A \otimes \rho_B^{-1/2}\otimes I_C\big)\big(I_A \otimes \rho_{BC}^{1/2}\big),
+\end{equation}
+where inverses are Moore--Penrose pseudoinverses on $\operatorname{supp}(\rho_B)$ (no trace renormalization, preserving complete positivity and trace preservation on $\operatorname{supp}(\rho_{AB})$), and define the Uhlmann root fidelity $F(\rho,\sigma) = \Tr\sqrt{\sqrt{\rho}\sigma\sqrt{\rho}}$ and Petz recovery error $\Erec^{\mathrm{Petz}} := -\ln F(\rho_{ABC}, \Petz_{B\to BC}(\rho_{AB}))$.
+
+\begin{theorem}[Prescription Dichotomy and $2\times 2$ Shared-Vertex GHZ-4 Artifact]\label{thm:prescription}
+Consider the opposite-corner plaquette geometry $A = p_{\mathrm{SW}}$, $C = p_{\mathrm{NE}}$ on finite open lattices:
+\begin{enumerate}
+  \item[(a)] \emph{Gauge-invariant dual-plaquette prescription ($\Hdual = (\mathbb{C}^2)^{\otimes |P|}$):} Both extreme limits $g\to 0$ ($|\psi_0\rangle = |0\rangle^{\otimes |P|}$) and $g\to\infty$ ($|\psi_0\rangle = |+\rangle^{\otimes |P|}$) are exact product states across plaquettes. Hence for every tripartition $(A,B,C)$ of $P$, $I_{\mathrm{dual}}(A:C|B)\to 0$ and $\Erec^{\mathrm{dual}}\to 0$ as both $g\to 0$ and $g\to\infty$.
+  \item[(b)] \emph{$2\times 2$ link-space EHS shared-vertex GHZ-4 artifact:} On the $2\times 2$ open lattice ($12$ links), let $A = \partial p_{00}$ ($4$ links), $C = \partial p_{11}$ ($4$ links), and $B = E\setminus(A\cup C)$ ($4$ links). Although $A\cap C = \emptyset$, the central vertex $v_c = (1,1)$ has star $G_{v_c} = X_{A,1}X_{A,2}X_{C,1}X_{C,2}$ with zero support in $B$. In the link $X$-basis at $g\to 0$, $B$ uniquely encodes $(s_1,s_2)\in\Ftwo^2$, while $A$ encodes $(s_0,s_1,s_2)$ and $C$ encodes $(s_1,s_2,s_3)$, collapsing the $16$-term toric-code state into an exact $4$-level GHZ state
+  \begin{equation}\label{eq:ghz4}
+    |\psi_{\mathrm{EHS}}(g\to 0)\rangle = \frac{1}{2}\sum_{(s_1,s_2)\in\Ftwo^2} |u_{s_1,s_2}\rangle_A \otimes |b_{s_1,s_2}\rangle_B \otimes |v_{s_1,s_2}\rangle_C,
+  \end{equation}
+  where $\{|u_k\rangle_A\}$, $\{|b_k\rangle_B\}$, $\{|v_k\rangle_C\}$ are each orthonormal $4$-element sets. Consequently, as $g\to 0$,
+  \begin{equation}\label{eq:ehs_2x2_limits}
+    I_{\mathrm{EHS}}(A:C|B) \to 2\ln 2, \qquad F_{\mathrm{EHS}}^{\mathrm{Petz}} \to \frac{1}{2}, \qquad \Erec^{\mathrm{EHS}}(w=1) \to \ln 2.
+  \end{equation}
+  \item[(c)] \emph{$3\times 2$ vertex-disjoint decoupling:} On the $3\times 2$ open lattice ($6$ plaquettes, $17$ links), opposite corners $A=\partial p_{00}$ and $C=\partial p_{21}$ share zero links, zero vertices, and zero incident plaquettes ($\{p_{00},p_{10},p_{01}\}$ vs.\ $\{p_{20},p_{11},p_{21}\}$). Consequently, at $g=0$ the link-space reduced density matrix factorizes identically as $\rho_{AC}^{\mathrm{EHS}} = \rho_A^{\mathrm{EHS}}\otimes\rho_C^{\mathrm{EHS}}$, so $I_{\mathrm{EHS}}^{3\times 2}(A:C)\to 0$ and $\Erec^{\mathrm{EHS},3\times 2}(w=0)\to 0$ as $g\to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In $H_{\mathrm{dual}}(g)$, setting $g\to 0$ minimizes $-\sum_p \tau_p^z$ at $|0\rangle^{\otimes |P|}$, while $g\to\infty$ minimizes $-\sum_{\langle p,q\rangle}\tau_p^x\tau_q^x - \sum_p b_p \tau_p^x$ uniquely (since $b_p>0$ breaks global spin-flip degeneracy) at $|+\rangle^{\otimes |P|}$; product states have zero CMI and unit Petz fidelity (\lean{dual\_product\_state\_zero\_cmi\_both\_limits}).
+(b) On $2\times 2$, Lean~4 directly certifies that $G_{v_c}\cap B = \emptyset$, $|G_{v_c}\cap A|=|G_{v_c}\cap C|=2$ (\lean{shared\_vertex\_gauss\_lock\_2x2}), and that the restrictions of $\partial_2(s)$ to $B$, $A$, and $C$ are bijective with $(s_1,s_2)$, $(s_0,s_1,s_2)$, and $(s_1,s_2,s_3)$ respectively (\lean{ehs\_2x2\_exact\_fiber\_structure}). Summing over $s_0\in\Ftwo$ inside $A$ and $s_3\in\Ftwo$ inside $C$ for each fixed $k=(s_1,s_2)$ defines orthonormal unit vectors $|u_k\rangle_A = \frac{1}{\sqrt{2}}\sum_{s_0}|a(s_0,k)\rangle_A$ and $|v_k\rangle_C = \frac{1}{\sqrt{2}}\sum_{s_3}|c(k,s_3)\rangle_C$, yielding~\eqref{eq:ghz4}. Because~\eqref{eq:ghz4} is a $4$-level GHZ state, $\rho_A, \rho_B, \rho_C$ each have spectrum $\{\frac{1}{4},\frac{1}{4},\frac{1}{4},\frac{1}{4}\}$, giving $I_{\mathrm{EHS}}(A:C|B) = S(A)+S(C)-S(B) = 2\ln 2$. Tracing out $C$ decoheres $|\mathrm{GHZ}_4\rangle$ into $\rho_{AB} = \frac{1}{4}\sum_k |u_k,b_k\rangle\langle u_k,b_k|$, so $\Petz_{B\to BC}(\rho_{AB}) = \frac{1}{4}\sum_k |u_k,b_k,v_k\rangle\langle u_k,b_k,v_k|$ has squared Uhlmann fidelity $\langle\mathrm{GHZ}_4|\Petz(\rho_{AB})|\mathrm{GHZ}_4\rangle = 4\cdot\frac{1}{4}\cdot\frac{1}{4}=\frac{1}{4}$ (\lean{ehs\_2x2\_exact\_cmi\_and\_petz\_squared\_fidelity}), giving $F_{\mathrm{EHS}}=1/2$ and $\Erec^{\mathrm{EHS}}=\ln 2$.
+(c) On $3\times 2$, Lean~4 certifies that the sets of plaquettes overlapping $A$ ($\{0,1,3\}$) and $C$ ($\{2,4,5\}$) are disjoint (\lean{opposite\_corners\_3x2\_disjoint\_plaquette\_support}, \lean{opposite\_corners\_3x2\_exact\_plaquette\_partition}); thus the uniform sum over $s\in\Ftwo^6$ splits as independent sums over $(s_0,s_1,s_3)$ and $(s_2,s_4,s_5)$ inside $A$ and $C$ after tracing out links outside $A\cup C$, verified exactly over $\mathbb{Q}$ in \texttt{src/exact\_verify.py} ($\rho_{AC} = \rho_A\otimes\rho_C$ identically).
+\end{proof}
+
+Theorem~\ref{thm:prescription} resolves both mysteries of v1 simultaneously (\Cref{fig:prescription}):
+\begin{itemize}
+  \item At $2\times 2$, $g=0.50$, the exact link-EHS prescription gives $\Erec^{\mathrm{EHS}}(1) = 0.36895$---matching v1 Table~1's $0.37$---while the gauge-invariant dual-plaquette prescription gives $\Erec^{\mathrm{dual}}(1) = 0.00121$ ($305\times$ smaller!), fully explaining v1 Remark~3.3.
+  \item Across the full two-phase sweep $g\in[0.05,2.5]$ ($n=15$): $\Erec^{\mathrm{dual}}(1)$ is unimodal and tracks the spectral gap ($\rho(\Erec^{\mathrm{dual}}, \Delta^{-1}) = +0.943$ vs.\ $\rho(\Erec^{\mathrm{dual}}, \chi^{-1}) = +0.439$); on $3\times 2$, \emph{both} $\Erec^{\mathrm{dual}}(1)$ and vertex-disjoint $\Erec^{\mathrm{EHS}}(0)$ vanish as $g\to 0$ and peak near $g\approx 0.5$. Thus link-EHS monotonicity on $2\times 2$ is a corner-contact GHZ-4 artifact, not a bulk confinement signal.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_prescription_and_gap_decoupling.pdf}
+  \caption{Resolution of v1 Remarks~3.2 and~3.3 (Theorem~\ref{thm:prescription}). (a) On $2\times 2$, extending below v1's shaded window $g\ge 0.5$ separates the unimodal dual-plaquette error $\Erec^{\mathrm{dual}}$ (tracking $\Delta^{-1}$) from the monotone shared-vertex link-EHS error ($\to\ln 2$) and the gauge-invariant loop-algebra error ($\to\frac{1}{2}\ln 2$). (b) On $3\times 2$, vertex-disjoint opposite corners vanish as $g\to 0$ in both EHS and dual prescriptions, whereas the embedded $8$-link loop algebra retains its exact $\frac{1}{2}\ln 2$ deconfined floor.}
+  \label{fig:prescription}
+\end{figure}
+
+%======================================================================
+\section{Universal Sharp Wilson-Loop Lower Bound on Loop-Algebra Petz Recovery}\label{sec:loop_algebra}
+%======================================================================
+
+Having shown that contractible plaquette partitions either vanish in the deconfined phase or suffer from shared-vertex artifacts, we now identify the exact gauge-invariant algebraic observable that links Petz recoverability directly and unconditionally to Wilson loops.
+
+Let $\Gamma \subset E$ be any simple closed loop of links on \emph{any} finite $(2+1)$D $\Ztwo$ lattice (open or periodic, arbitrary size), partitioned into three non-empty disjoint link subsets $\Gamma = A \sqcup B \sqcup C$ with $A,C\neq\emptyset$ (for example, opposite arcs $A,C$ separated by two buffer arcs $B = B_1\sqcup B_2$ around a ring). Consider the \emph{gauge-invariant loop algebra}
+\begin{equation}\label{eq:loop_alg}
+  \Minv_\Gamma := \big\langle \{X_\ell\}_{\ell\in\Gamma},\; W_\Gamma \big\rangle \subset \mathcal{B}(\Hphys), \qquad W_\Gamma := \prod_{\ell\in\Gamma} Z_\ell.
+\end{equation}
+Every generator commutes with all vertex stars $G_v$: $[X_\ell, G_v]=0$ trivially, and $[W_\Gamma, G_v]=0$ because $\Gamma$ is closed so every vertex meets an even number of links in $\Gamma$. By contrast, on any proper subset $S\subsetneq\Gamma$ (in particular $A, B, C, AB, BC$), no closed loop of $Z_\ell$ fits inside $S$, so the gauge-invariant subalgebra is \emph{purely abelian}:
+\[
+  \Minv_S = \big\langle \{X_\ell\}_{\ell\in S}\big\rangle \cong \mathbb{C}^{2^{|S|}} \qquad (S \subsetneq \Gamma).
+\]
+This sudden appearance of the non-local generator $W_\Gamma$ on $\Gamma = A\sqcup B\sqcup C$ is the exact finite-lattice realization of Haag-duality violation~\cite{CasiniHuertaRosabal2014,CasiniHuerta2021}.
+
+Since $W_\Gamma$ anticommutes with every $X_\ell$ ($\ell\in\Gamma$) and $W_\Gamma^2=I$, the center of $\Minv_\Gamma$ is generated by all pairwise products $\{X_\ell X_{\ell'}\}_{\ell,\ell'\in\Gamma}$, decomposing $\Minv_\Gamma$ into $2^{|\Gamma|-1}$ orthogonal $2\times 2$ matrix blocks indexed by complement pairs $[x] = \{x, \bar{x}\}$ ($\bar{x} = x\oplus\mathbf{1}_\Gamma\in\Ftwo^{|\Gamma|}$):
+\begin{equation}\label{eq:block_decomp}
+  \Minv_\Gamma \;\cong\; \bigoplus_{[x]\in\Ftwo^{|\Gamma|}/\langle\mathbf{1}_\Gamma\rangle} \mathbb{M}_2(\mathbb{C}), \qquad
+  \rho_{\Minv_\Gamma} = \bigoplus_{[x]} \begin{pmatrix} p(x) & c([x]) \\ c([x])^* & p(\bar{x}) \end{pmatrix},
+\end{equation}
+where $p(x) = \langle\psi|P_{X|_\Gamma=x}|\psi\rangle \ge 0$, $|c([x])|^2 \le p(x)p(\bar{x})$, and the Wilson-loop expectation value is identically the total off-diagonal coherence:
+\begin{equation}\label{eq:wilson_coherence}
+  \langle W_\Gamma\rangle = \Tr\!\big(W_\Gamma\,\rho_{\Minv_\Gamma}\big) = 2\sum_{[x]} \operatorname{Re} c([x]).
+\end{equation}
+For the ground state of $H(g)$ ($g>0$), Perron--Frobenius guarantees nonnegative amplitudes in the $X$-basis, so $c([x])\ge 0$ and $\langle W_\Gamma\rangle = 2\sum_{[x]} c([x])\ge 0$.
+
+\begin{theorem}[Universal Sharp Wilson-Loop Obstruction to Loop-Algebra Petz Recovery]\label{thm:loop_bound}
+Let $|\psi\rangle \in \Hphys$ be any gauge-invariant state (real or complex) on any finite $(2+1)$D $\Ztwo$ lattice, and let $\Gamma = A\sqcup B\sqcup C$ ($A,C\neq\emptyset$) be any simple closed loop with algebra $\Minv_\Gamma$~\eqref{eq:loop_alg}.
+\begin{enumerate}
+  \item[(a)] \emph{Exact decoherence of every CPTP recovery map:} Because $\Minv_{AB}$ is abelian, for \emph{every} CPTP recovery channel $\mathcal{R}:\Minv_B\to\Minv_{BC}$ (and in particular the exact algebraic Petz map $\Petz_{B\to BC}^{\mathrm{alg}}$, which outputs the classical Markov product $q(x_A,x_B,x_C) = p(x_A,x_B)p(x_B,x_C)/p(x_B)$), the recovered state $\sigma := (\mathcal{I}_{\Minv_A}\otimes\mathcal{R})(\rho_{\Minv_{AB}})$ is block-diagonal in the $X_\Gamma$-basis with zero off-diagonal coherences ($\Tr(W_\Gamma\sigma)=0$).
+  \item[(b)] \emph{Sharp universal fidelity upper bound and recovery-error lower bound:} For every CPTP map $\mathcal{R}:\Minv_B\to\Minv_{BC}$,
+  \begin{equation}\label{eq:univ_fid}
+    F\big(\rho_{\Minv_\Gamma}, (\mathcal{I}_{\Minv_A}\otimes\mathcal{R})(\rho_{\Minv_{AB}})\big) \;\le\; \sqrt{\frac{1 + \sqrt{1 - \langle W_\Gamma\rangle^2}}{2}},
+  \end{equation}
+  and hence the universal recovery error satisfies
+  \begin{equation}\label{eq:univ_Erec}
+    \Erec^{\mathrm{alg}}(\Gamma) := -\ln F \;\ge\; -\frac{1}{2}\ln\!\left(\frac{1 + \sqrt{1 - \langle W_\Gamma\rangle^2}}{2}\right) \;\ge\; \frac{\langle W_\Gamma\rangle^2}{8}.
+  \end{equation}
+  \item[(c)] \emph{Exact CMI coherence decomposition and entropy lower bound:} The algebraic conditional mutual information splits into two strictly nonnegative terms,
+  \begin{equation}\label{eq:cmi_decomp}
+    I_{\mathrm{alg}}(A:C|B) = I_{\mathrm{cl}}(X_A : X_C \mid X_B) + \Delta S_{\mathrm{coh}}(\Gamma),
+  \end{equation}
+  where $I_{\mathrm{cl}} = H(p_{AB})+H(p_{BC})-H(p_B)-H(p_\Gamma)\ge 0$ is the classical electric-flux CMI and $\Delta S_{\mathrm{coh}}(\Gamma) := H(p_\Gamma) - S(\rho_{\Minv_\Gamma}) \ge 0$ is the relative entropy of Wilson-loop coherence, which satisfies the sharp universal lower bound
+  \begin{equation}\label{eq:coh_bound}
+    \Delta S_{\mathrm{coh}}(\Gamma) \;\ge\; \ln 2 - h_2\!\left(\frac{1 + |\langle W_\Gamma\rangle|}{2}\right) \;\ge\; \frac{\langle W_\Gamma\rangle^2}{2},
+  \end{equation}
+  with binary entropy $h_2(t) = -t\ln t - (1-t)\ln(1-t)$.
+  \item[(d)] \emph{Exact saturation at $g\to 0$:} On the $8$-link outer ring $\Gamma_{2\times 2}$ of the $2\times 2$ open lattice (with $A=\text{bottom }2\text{ links}$, $C=\text{top }2\text{ links}$, $B=\text{left+right }4\text{ links}$, tracing out the inner $4$-link star $D$, so $A$ and $C$ are strictly vertex-disjoint), the $g\to 0$ reduced state consists of $8$ orthogonal pure Bell blocks with $a=b=c=\frac{1}{16}$ and classical Markov output $u=v=\frac{1}{16}$, yielding
+  \[
+    \langle W_{\Gamma_{2\times 2}}\rangle = 1, \quad I_{\mathrm{alg}} = \Delta S_{\mathrm{coh}} = \ln 2, \quad F_{\mathrm{Petz}} = \sup_{\mathcal{R}} F = \frac{1}{\sqrt{2}}, \quad \Erec^{\mathrm{alg}} = \frac{1}{2}\ln 2,
+  \]
+  simultaneously saturating~\eqref{eq:univ_fid}, \eqref{eq:univ_Erec}, \eqref{eq:coh_bound}, and the Fawzi--Renner inequality $I_{\mathrm{alg}}(A:C|B) \ge -2\ln F_{\max}$ with exact equality.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Every element of $\Minv_{AB}$ commutes with $\{X_\ell\}_{\ell\in A}$, so $\rho_{\Minv_{AB}} = \sum_{x_A} |x_A\rangle\langle x_A|\otimes \tilde{\rho}_B(x_A)$. Applying $\mathcal{I}_{\Minv_A}\otimes\mathcal{R}$ preserves block-diagonality in $x_A$; since $W_\Gamma$ flips all bits of $x_A$ (as $A\neq\emptyset$), $W_\Gamma$ is strictly off-diagonal between distinct $x_A$ sectors, forcing $\Tr(W_\Gamma\sigma)=0$ and making each $2\times 2$ block of $\sigma$ diagonal: $\sigma_{[x]} = \mathrm{diag}(u_{[x]}, v_{[x]})$ with $u_{[x]}, v_{[x]}\ge 0$.
+(b) On a single block $\rho_{[x]} = \begin{pmatrix} a & c \\ c^* & b \end{pmatrix}$ and $\sigma_{[x]} = \mathrm{diag}(u,v)$ with $q = u+v$, $M = \sqrt{\sigma_{[x]}}\rho_{[x]}\sqrt{\sigma_{[x]}}$ has trace $au+bv$ and determinant $(ab-|c|^2)uv$, so its squared Uhlmann fidelity is
+\[
+  F(\rho_{[x]},\sigma_{[x]})^2 = (\Tr\sqrt{M})^2 = au + bv + 2\sqrt{(ab-|c|^2)uv}.
+\]
+Set $p = a+b$ and $R = \sqrt{p^2 - 4|c|^2}$. Using the algebraic identity $(a-b)^2 + 4(ab-|c|^2) = p^2 - 4|c|^2$ (Lean: \lean{block\_2x2\_discriminant\_identity}) and Cauchy--Schwarz (\lean{block\_2x2\_cauchy\_schwarz\_squared\_identity}, \lean{block\_2x2\_variational\_fidelity\_upper\_bound}),
+\begin{align*}
+  2 F(\rho_{[x]},\sigma_{[x]})^2 - pq &= (a-b)(u-v) + 4\sqrt{ab-|c|^2}\sqrt{uv} \\
+  &\le \sqrt{(a-b)^2 + 4(ab-|c|^2)}\,\sqrt{(u-v)^2 + 4uv} = R q,
+\end{align*}
+giving $F(\rho_{[x]},\sigma_{[x]})^2 \le \frac{q}{2}\big(p + \sqrt{p^2 - 4|c|^2}\big)$. Summing over all blocks $[x]$ and applying Cauchy--Schwarz with $\sum_{[x]} q_{[x]} = 1$,
+\[
+  F(\rho_{\Minv_\Gamma},\sigma) = \sum_{[x]} F(\rho_{[x]},\sigma_{[x]}) \le \sqrt{\sum_{[x]} \frac{p_{[x]} + \sqrt{p_{[x]}^2 - 4|c_{[x]}|^2}}{2}}.
+\]
+By subadditivity of $(p,c)\mapsto \sqrt{p^2-4|c|^2}$ (Lean: \lean{jensen\_sqrt\_concavity\_identity}, \lean{jensen\_sqrt\_subadditivity\_step}), $\sum_{[x]}\sqrt{p_{[x]}^2 - 4|c_{[x]}|^2} \le \sqrt{(\sum_{[x]} p_{[x]})^2 - 4(\sum_{[x]}|c_{[x]}|)^2} \le \sqrt{1 - \langle W_\Gamma\rangle^2}$, proving~\eqref{eq:univ_fid}. Finally, setting $S=\sqrt{1-\langle W_\Gamma\rangle^2}$, the elementary identity $2(1-S) - \langle W_\Gamma\rangle^2 = (1-S)^2 \ge 0$ (\lean{quadratic\_fidelity\_deficit\_bound}) gives $1 - F^2 \ge \frac{1-S}{2} \ge \frac{\langle W_\Gamma\rangle^2}{4}$, and $-\ln F = -\frac{1}{2}\ln(1-(1-F^2)) \ge \frac{1-F^2}{2} \ge \frac{\langle W_\Gamma\rangle^2}{8}$.
+(c) Since $\Minv_{AB}, \Minv_{BC}, \Minv_B$ are abelian, their von Neumann entropies equal the Shannon entropies $H(p_{AB}), H(p_{BC}), H(p_B)$, yielding~\eqref{eq:cmi_decomp} identically. On each normalized $2\times 2$ block with diagonal weights $(\frac{1+x}{2},\frac{1-x}{2})$ ($x\ge 0$) and off-diagonal coherence $\gamma = |c|/p \in [0,\frac{1}{2}]$, the eigenvalues are $\frac{1\pm r}{2}$ with $r=\sqrt{x^2+4\gamma^2}\ge x$. Differentiating $f_\gamma(x) := h_2(\frac{1+x}{2}) - h_2(\frac{1+r}{2})$ gives
+\[
+  f'_\gamma(x) = -\artanh(x) + \frac{x}{r}\artanh(r) = x\!\left(\frac{\artanh(r)}{r} - \frac{\artanh(x)}{x}\right) \ge 0
+\]
+because $\artanh(z)/z = \sum_{k=0}^\infty z^{2k}/(2k+1)$ is strictly increasing on $[0,1)$. Hence $f_\gamma(x) \ge f_\gamma(0) = \ln 2 - h_2(\frac{1+2\gamma}{2})$. Since $\phi(t) := \ln 2 - h_2(\frac{1+t}{2})$ has $\phi''(t) = (1-t^2)^{-1} \ge 1 > 0$, Jensen's inequality with weights $p_{[x]}$ gives $\Delta S_{\mathrm{coh}}(\Gamma) \ge \phi\big(2\sum_{[x]}|c_{[x]}|\big) \ge \phi(|\langle W_\Gamma\rangle|) \ge \frac{1}{2}\langle W_\Gamma\rangle^2$.
+(d) On $2\times 2$, Lean~4 certifies that $A,B,C,D$ partition all $12$ links with $A,C$ strictly vertex-disjoint, $\partial_2(15)=\Gamma_{2\times 2}$ (\lean{lw\_ring\_2x2\_vertex\_disjoint\_and\_wilson\_support}), the inner-star restriction has exact $2$-element kernel $\{0,15\}$ (\lean{lw\_ring\_2x2\_exact\_two\_element\_inner\_kernel}), and $B$ determines all $4$ bits of $s$ uniquely (\lean{lw\_ring\_2x2\_outer\_B\_determines\_s\_uniquely}). Thus tracing out $D$ at $g=0$ yields $8$ orthogonal pure Bell blocks with $a=b=c=\frac{1}{16}$, while $B$ fully decoheres $\rho_{AB}$, giving $u=v=\frac{1}{16}$ and $F_{\mathrm{Petz}} = 8\cdot\sqrt{1/128} = 1/\sqrt{2}$ (\lean{exact\_saturation\_at\_unit\_wilson\_loop}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_loop_algebra_universal_bound.pdf}
+  \caption{Verification of Theorem~\ref{thm:loop_bound} across all couplings $g\in[0.05,2.5]$ on the $2\times 2$ outer $8$-link ring and the $3\times 3$ bulk-embedded $8$-link ring ($\dim\Hphys=512$). (a) Universal CPTP recovery error lower bound~\eqref{eq:univ_Erec} vs.\ exact algebraic Petz error $\Erec^{\mathrm{alg}}(\Gamma)$. (b) Universal coherence deficit lower bound~\eqref{eq:coh_bound} vs.\ exact $\Delta S_{\mathrm{coh}}(\Gamma)$. Both saturate sharply at $\langle W_\Gamma\rangle\to 1$.}
+  \label{fig:loop_bound}
+\end{figure}
+
+%======================================================================
+\section{Exact Periodic-Torus \texorpdfstring{$\mathbb{T}^2$}{T2} Kramers--Wannier Self-Duality}\label{sec:torus}
+%======================================================================
+
+On a periodic $L_x\times L_y$ torus $\mathbb{T}^2$, $|V|=|P|=L_x L_y$ and $|E|=2L_x L_y$, giving $|V|-1$ independent Gauss laws and $\dim\Hphys = 2^{L_x L_y + 1}$, which splits into four homological sectors of dimension $2^{L_x L_y - 1}$ because $\prod_{p\in P} B_p = I$. For the minimal periodic torus $2\times 2$ ($|V|=4, |E|=8, |P|=4$), the trivial homology sector has dimension $2^3 = 8$ and admits a complete closed-form solution.
+
+\begin{theorem}[Exact Spectrum and Kramers--Wannier Self-Duality on the $2\times 2$ Torus $\mathbb{T}^2$]\label{thm:torus}
+In the $8$-dimensional trivial homology sector of $H_{\mathbb{T}^2}(g) = -g\sum_{\ell=1}^8 X_\ell - g^{-1}\sum_{p=1}^4 B_p$ on the $2\times 2$ periodic torus:
+\begin{enumerate}
+  \item[(a)] \emph{Exact $4\times 4$ symmetric block and complete characteristic polynomial:} The $8$ basis states have electric link weights $(0,4,4,4,4,4,8,4)$ and partition into four symmetry orbits of sizes $(1,4,2,1)$ spanning an exact invariant subspace with reduced Hamiltonian
+  \begin{equation}\label{eq:H4_torus}
+    H_4^{\mathbb{T}^2}(g) = \begin{pmatrix}
+      -8g & -2/g & 0 & 0\\
+      -2/g & 0 & -2\sqrt{2}/g & -2/g\\
+      0 & -2\sqrt{2}/g & 0 & 0\\
+      0 & -2/g & 0 & 8g
+    \end{pmatrix},
+  \end{equation}
+  while the $4$-dimensional orthogonal complement consists identically of zero-energy eigenstates ($E=0$). The full $8\times 8$ characteristic polynomial is
+  \begin{equation}\label{eq:torus_charpoly}
+    \det\!\big(\lambda I - H_{\mathbb{T}^2}(g)\big) = \lambda^4\left(\lambda^4 - \left(64g^2 + \frac{16}{g^2}\right)\lambda^2 + 512\right),
+  \end{equation}
+  giving exact nonzero eigenvalues $\lambda_{\pm\pm}(g) = \pm\sqrt{32g^2 + 8g^{-2} \pm \sqrt{(32g^2+8g^{-2})^2 - 512}}$.
+  \item[(b)] \emph{Exact Kramers--Wannier spectral self-duality:} The entire spectrum of $H_{\mathbb{T}^2}(g)$ is strictly invariant under $g \mapsto \frac{1}{2g}$ (in particular, $H_{\mathbb{T}^2}(1/2)$ and $H_{\mathbb{T}^2}(1)$ share the exact characteristic polynomial $\lambda^4(\lambda^4-80\lambda^2+512)$).
+  \item[(c)] \emph{Unique exact minimum spectral gap at $g_c = 1/\sqrt{2}$:} The invariant $S(g) = 64g^2 + 16g^{-2}$ satisfies $S(g) - 64 = 16(2g^2-1)^2/g^2 \ge 0$, achieving its unique global minimum at the self-dual point $g_c = 1/\sqrt{2}$, where
+  \[
+    E_0(g_c) = -4\sqrt{2+\sqrt{2}}, \quad E_1(g_c) = -4\sqrt{2-\sqrt{2}}, \quad \Delta_{\min} = \sqrt{64 - 32\sqrt{2}} \in (4.329, 4.330),
+  \]
+  satisfying the exact minimal polynomial $\Delta_{\min}^4 - 128\Delta_{\min}^2 + 2048 = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All combinatorial orbit counts, $\prod_{p=0}^3 B_p = I$, the cofactor expansion of $g^2\det(\lambda I - H_4^{\mathbb{T}^2}(g))$, invariance under $g\mapsto 1/(2g)$, the sum-of-squares minimum at $g_c^2=1/2$, the minimal polynomial of $\Delta_{\min}$, and the rational bracket $4.329 < \Delta_{\min} < 4.330$ are proved formally in Lean~4 (\lean{torus\_2x2\_plaquette\_redundancy\_and\_weights} through \lean{torus\_2x2\_min\_gap\_rational\_bracket}) and cross-checked on the full $8\times 8$ symbolic matrix in \texttt{src/exact\_verify.py}.
+\end{proof}
+
+%======================================================================
+\section{Reproducible Finite-Lattice ED Benchmarks}\label{sec:ed}
+%======================================================================
+
+Using Theorem~\ref{thm:duality}, our segregated script \texttt{scripts/run\_ed\_benchmarks.py} performs exact diagonalization across five lattices---$2\times 2$ ($\dim\Hphys=16$), $3\times 2$ ($\dim 64$), $3\times 3$ ($\dim 512$), $4\times 3$ ($\dim 4096$), and the $2\times 2$ periodic torus ($\dim 8$)---storing all outputs deterministically in \texttt{data/ed\_benchmarks.json}.
+
+\subsection{Full-Window Decoupling on \texorpdfstring{$2\times 2$}{2x2}, \texorpdfstring{$3\times 2$}{3x2}, and \texorpdfstring{$3\times 3$}{3x3}}\label{subsec:ed_decoupling}
+
+\Cref{tab:2x2_full} summarizes the $15$-point sweep on $2\times 2$ ($g\in[0.05,2.50]$), while \Cref{tab:spearman} compares Spearman rank correlations on v1's truncated window ($g\ge 0.50$, $n=9$) against the full two-phase window ($n=15$). On the full window, the gauge-invariant loop-algebra error $\Erec^{\mathrm{alg}}(\Gamma_{2\times 2})$ and coherence deficit $\Delta S_{\mathrm{coh}}$ retain exact monotonicity with $\chi(2,2)^{-1}$ ($\rho=+1.000$) while decoupling completely from the inverse spectral gap ($\rho=+0.139$). Conversely, the contractible dual-plaquette error $\Erec^{\mathrm{dual}}(1)$ decouples from $\chi(2,2)^{-1}$ ($\rho=+0.439$) and tracks $\Delta(g)^{-1}$ ($\rho=+0.943$). On the $3\times 3$ open lattice ($\dim\Hphys=512$, where both the inner $4$-link star and $12$ exterior links are traced out around an interior $8$-link ring), $\Erec^{\mathrm{alg}}$ again converges sharply to $\frac{1}{2}\ln 2$ at $g=0.05$ ($W=0.99998$, $I_{\mathrm{alg}}=\Delta S_{\mathrm{coh}}=0.69313$, $\Erec^{\mathrm{alg}}=0.34655\ge E_{\mathrm{bnd}}=0.34327$) and decays monotonically to $0$ at $g=2.0$.
+
+\begin{table}[t]
+\centering
+\caption{Representative rows of the $15$-point $2\times 2$ open-lattice ED sweep ($g\in[0.05,2.50]$) comparing gap $\Delta$, Creutz ratio $\chi(2,2)$, Wilson loop $\langle W_{2\times 2}\rangle$, contractible dual Petz error $\Erec^{\mathrm{dual}}(1)$, shared-vertex link-EHS error $\Erec^{\mathrm{EHS}}(1)$, gauge-invariant loop-algebra error $\Erec^{\mathrm{alg}}$, Theorem~\ref{thm:loop_bound} lower bound $E_{\mathrm{bnd}}$, and coherence deficit $\Delta S_{\mathrm{coh}}$.}
+\label{tab:2x2_full}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ccccccccc}
+\toprule
+$g$ & $\Delta(g)$ & $\chi(2,2)$ & $\langle W_{2\times 2}\rangle$ & $\Erec^{\mathrm{dual}}(1)$ & $\Erec^{\mathrm{EHS}}(1)$ & $\Erec^{\mathrm{alg}}$ & $E_{\mathrm{bnd}}$ & $\Delta S_{\mathrm{coh}}$ \\
+\midrule
+$0.05$ & $39.9005$ & $0.00001$ & $0.99995$ & $0.00000$ & $0.69312$ & $0.34652$ & $0.34158$ & $0.69310$ \\
+$0.20$ & $9.6402$  & $0.00306$ & $0.98570$ & $0.00011$ & $0.68570$ & $0.33284$ & $0.26871$ & $0.67893$ \\
+$0.40$ & $4.7492$  & $0.05899$ & $0.73695$ & $0.00110$ & $0.54221$ & $0.17915$ & $0.08838$ & $0.45386$ \\
+$0.50$ & $4.3296$  & $0.15078$ & $0.44857$ & $0.00121$ & $0.36895$ & $0.08104$ & $0.02730$ & $0.23672$ \\
+$0.70$ & $5.3031$  & $0.48632$ & $0.08588$ & $0.00032$ & $0.12529$ & $0.00997$ & $0.00092$ & $0.03118$ \\
+$1.00$ & $7.8000$  & $1.07303$ & $0.00685$ & $0.00003$ & $0.03113$ & $0.00064$ & $0.00001$ & $0.00178$ \\
+$1.50$ & $11.9293$ & $1.84923$ & $0.00029$ & $0.00000$ & $0.00617$ & $0.00003$ & $0.00000$ & $0.00006$ \\
+$2.50$ & $19.9841$ & $2.86333$ & $0.00000$ & $0.00000$ & $0.00080$ & $0.00000$ & $0.00000$ & $0.00000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Spearman rank correlations $\rho$ on the $2\times 2$ open lattice: v1 truncated window ($g\ge 0.50$, $n=9$) versus full two-phase window ($g\in[0.05,2.50]$, $n=15$). Extending across the gap minimum $g_*\approx 0.49$ breaks the v1 $\chi^{-1}$--$\Delta^{-1}$ degeneracy completely.}
+\label{tab:spearman}
+\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{v1 window ($g\ge 0.50$, $n=9$)} & \multicolumn{2}{c}{Full window ($g\in[0.05,2.50]$, $n=15$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Observable & $\rho(\cdot, \chi^{-1})$ & $\rho(\cdot, \Delta^{-1})$ & $\rho(\cdot, \chi^{-1})$ & $\rho(\cdot, \Delta^{-1})$ \\
+\midrule
+$\Erec^{\mathrm{dual}}(1)$ (contractible dual) & $+1.000$ & $+1.000$ & $+0.439$ & $\mathbf{+0.943}$ \\
+$\Erec^{\mathrm{EHS}}(1)$ (shared-vertex GHZ-4) & $+1.000$ & $+1.000$ & $+1.000$ & $+0.139$ \\
+$\Erec^{\mathrm{alg}}(\Gamma_{2\times 2})$ (loop algebra) & $+1.000$ & $+1.000$ & $\mathbf{+1.000}$ & $+0.139$ \\
+$\Delta S_{\mathrm{coh}}(\Gamma_{2\times 2})$ (loop coherence) & $+1.000$ & $+1.000$ & $\mathbf{+1.000}$ & $+0.139$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fixed-Coupling Equal-Perimeter Geometry Separation on \texorpdfstring{$4\times 3$}{4x3}}\label{subsec:fixed_g}
+
+To break the coupling--gap degeneracy even at a \emph{single fixed coupling $g$} (where $\Delta(g)$ is literally constant), we compare rectangular closed loops of identical perimeter $P = 2(r_x+r_y)$ and strictly different enclosed areas $A = r_x r_y$ on the $4\times 3$ open lattice ($\dim\Hphys = 4096$, Lean: \lean{equal\_perimeter\_area\_separation\_geometries}): $3\times 1$ ($P=8, A=3$) vs.\ $2\times 2$ ($P=8, A=4$), and $4\times 1$ ($P=10, A=4$) vs.\ $3\times 2$ ($P=10, A=6$). \Cref{tab:fixed_g} and \Cref{fig:fixed_torus}(a) reveal two clean structural facts:
+\begin{enumerate}
+  \item \textbf{Pure quantum loop coherence $\Delta S_{\mathrm{coh}}(\Gamma)$ exhibits strict equal-perimeter area suppression:} At fixed $g=1.00$ ($\Delta=7.50112$), increasing area from $A=3$ to $A=4$ at fixed $P=8$ drops $\Delta S_{\mathrm{coh}}$ by $2.94\times$ ($0.005186\to 0.001766$), and increasing area from $A=4$ to $A=6$ at fixed $P=10$ drops $\Delta S_{\mathrm{coh}}$ by $13.3\times$ ($0.001555\to 0.000117$).
+  \item \textbf{Importance of the additive decomposition~\eqref{eq:cmi_decomp}:} For height-one loops ($3\times 1$, $4\times 1$), the opposite arcs $A$ and $C$ are separated by only a single link ($r_y=1$), producing a substantial short-range classical electric CMI $I_{\mathrm{cl}}$ ($0.0750$ for $4\times 1$ at $g=1.00$) that dominates total $\Erec^{\mathrm{alg}}$ in the deep confined phase unless $r_y\ge 2$ or one isolates the quantum coherence deficit $\Delta S_{\mathrm{coh}}(\Gamma)$ directly.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Fixed-coupling equal-perimeter geometry sweep on the $4\times 3$ open lattice ($\dim\Hphys=4096$), where $\Delta(g)$ is held strictly constant across all four loops within each block.}
+\label{tab:fixed_g}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccc}
+\toprule
+Fixed $g$ ($\Delta$) & Loop $(P, A)$ & $\langle W_\Gamma\rangle$ & $\Delta S_{\mathrm{coh}}(\Gamma)$ & $I_{\mathrm{cl}}$ & $\Erec^{\mathrm{alg}}(\Gamma)$ & $E_{\mathrm{bnd}}$ \\
+\midrule
+\multirow{4}{*}{$g=0.60$ ($\Delta=3.5183$)}
+  & $3\times 1$ ($P=8, A=3$)  & $0.387264$ & $0.172113$ & $0.086966$ & $0.059799$ & $0.019899$ \\
+  & $2\times 2$ ($P=8, A=4$)  & $0.308388$ & $0.127260$ & $0.001585$ & $0.031512$ & $0.012336$ \\
+  & $4\times 1$ ($P=10, A=4$) & $0.278993$ & $0.113686$ & $0.111089$ & $0.049914$ & $0.010027$ \\
+  & $3\times 2$ ($P=10, A=6$) & $0.168760$ & $0.060204$ & $0.001803$ & $0.013905$ & $0.003599$ \\
+\midrule
+\multirow{4}{*}{$g=1.00$ ($\Delta=7.5011$)}
+  & $3\times 1$ ($P=8, A=3$)  & $0.021432$ & $0.005186$ & $0.053954$ & $0.012380$ & $0.000057$ \\
+  & $2\times 2$ ($P=8, A=4$)  & $0.007389$ & $0.001766$ & $0.000090$ & $0.000542$ & $0.000007$ \\
+  & $4\times 1$ ($P=10, A=4$) & $0.006245$ & $0.001555$ & $0.074996$ & $0.013772$ & $0.000005$ \\
+  & $3\times 2$ ($P=10, A=6$) & $0.000753$ & $0.000117$ & $0.000077$ & $0.000044$ & $0.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_fixed_coupling_and_torus_self_duality.pdf}
+  \caption{(a) Fixed-coupling equal-perimeter geometry sweep on $4\times 3$ ($\dim\Hphys=4096$), separating $3\times 1$ vs.\ $2\times 2$ ($P=8$) and $4\times 1$ vs.\ $3\times 2$ ($P=10$) at constant $\Delta(g)$. (b) Exact Kramers--Wannier spectral self-duality on the $2\times 2$ periodic torus $\mathbb{T}^2$ (Theorem~\ref{thm:torus}), confirming $\Delta_{\mathbb{T}^2}(g)=\Delta_{\mathbb{T}^2}(1/(2g))$ to $10^{-14}$ with minimum $\Delta_{\min}=\sqrt{64-32\sqrt{2}}$ at $g_c=1/\sqrt{2}$.}
+  \label{fig:fixed_torus}
+\end{figure}
+
+%======================================================================
+\section{Formal Verification in Lean 4.36.0 and Zero-Float Python}\label{sec:verification}
+%======================================================================
+
+Every algebraic, combinatorial, and rational theorem core in Theorems~\ref{thm:duality}--\ref{thm:torus} is formally machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero warnings, and zero \texttt{native\_decide}. Running \texttt{lake env lean lean/AuditAxioms.lean} audits all $45$ headline declarations across five modules (\Cref{tab:lean_map}) and confirms that every axiom lies strictly within Lean's standard logical kernel \texttt{[propext, Classical.choice, Quot.sound]}.
+
+Independently, \texttt{src/exact\_verify.py} re-verifies all five theorem suites using exclusively exact \texttt{fractions.Fraction} and \texttt{sympy.Rational} arithmetic, guarded by \texttt{src/ast\_zero\_float\_audit.py} (enforcing $0$ float literals, $0$ \texttt{float()} casts, and $0$ floating-point library imports across \texttt{src/} and \texttt{tests/}), passing $6/6$ tests under \texttt{pytest -v -W error tests/}. Exact reproduction commands are:
+\begin{verbatim}
+lake build && lake env lean lean/AuditAxioms.lean
+python3 src/ast_zero_float_audit.py && python3 src/exact_verify.py
+pytest -v -W error tests/
+python3 scripts/run_ed_benchmarks.py
+python3 scripts/generate_figures.py
+\end{verbatim}
+
+\begin{table}[t]
+\centering
+\caption{Cross-reference of manuscript theorems to the $45$ audited standalone zero-Mathlib Lean~4.36.0 declarations (\texttt{lean/AuditAxioms.lean}; $0$ \texttt{sorry}, $0$ \texttt{native\_decide}).}
+\label{tab:lean_map}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm} c >{\raggedright\arraybackslash}X}
+\toprule
+Lean Module & Count & Audited Headline Declarations \\
+\midrule
+\texttt{PlaquetteDualityAnd\-Combinatorics} & 12 & \lean{euler\_open\_grid\_exact}, \lean{physical\_qubit\_count\_open\_grid}, \lean{interior\_plus\_boundary\_eq\_links}, \lean{benchmark\_lattice\_dimensions}, \lean{d2\_satisfies\_all\_gauss\_laws}, \lean{d2\_injective\_2x2}, \lean{global\_star\_product\_identity\_2x2}, \lean{link\_weight\_equals\_dual\_ising\_energy}, \lean{weight\_spectrum\_2x2\_exact}, \lean{single\_plaquette\_charpoly}, \lean{single\_plaquette\_wilson\_identity}, \lean{two\_plaquette\_antisymmetric\_exact\_eigenstate} \\
+\addlinespace
+\texttt{PerturbationAnd\-CreutzAreaLaw} & 9 & \lean{sc\_rspt\_order1\_exact}--\lean{sc\_rspt\_order4\_exact}, \lean{sc\_wilson\_leading\_coefficients\_exact}, \lean{sc\_creutz\_prefactor\_five\_fourteenths}, \lean{wc\_rspt\_orders\_1\_2\_3\_exact}, \lean{wc\_wilson\_and\_creutz\_seven\_fourths}, \lean{asymptotic\_gap\_unimodality\_bound} \\
+\addlinespace
+\texttt{SharedVertexAnd\-PrescriptionDichotomy} & 6 & \lean{shared\_vertex\_gauss\_lock\_2x2}, \lean{ehs\_2x2\_exact\_fiber\_structure}, \lean{ehs\_2x2\_exact\_cmi\_and\_petz\_squared\_fidelity}, \lean{opposite\_corners\_3x2\_disjoint\_plaquette\_support}, \lean{opposite\_corners\_3x2\_exact\_plaquette\_partition}, \lean{dual\_product\_state\_zero\_cmi\_both\_limits} \\
+\addlinespace
+\texttt{UniversalLoopAlgebra\-PetzBounds} & 10 & \lean{block\_2x2\_discriminant\_identity}, \lean{block\_2x2\_cauchy\_schwarz\_squared\_identity}, \lean{block\_2x2\_variational\_fidelity\_upper\_bound}, \lean{jensen\_sqrt\_concavity\_identity}, \lean{jensen\_sqrt\_subadditivity\_step}, \lean{quadratic\_fidelity\_deficit\_bound}, \lean{exact\_saturation\_at\_unit\_wilson\_loop}, \lean{lw\_ring\_2x2\_vertex\_disjoint\_and\_wilson\_support}, \lean{lw\_ring\_2x2\_exact\_two\_element\_inner\_kernel}, \lean{lw\_ring\_2x2\_outer\_B\_determines\_s\_uniquely} \\
+\addlinespace
+\texttt{TorusSelfDualityAnd\-ScopeLedger} & 8 & \lean{torus\_2x2\_plaquette\_redundancy\_and\_weights}, \lean{torus\_2x2\_4x4\_charpoly\_exact}, \lean{torus\_2x2\_kramers\_wannier\_self\_duality}, \lean{torus\_2x2\_concrete\_duality\_half\_and\_one}, \lean{torus\_2x2\_self\_dual\_minimum\_exact}, \lean{torus\_2x2\_min\_gap\_minimal\_polynomial}, \lean{torus\_2x2\_min\_gap\_rational\_bracket}, \lean{equal\_perimeter\_area\_separation\_geometries} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Scope, Limitations, and Version-1-to-Version-2 Audit Ledger}\label{sec:scope}
+%======================================================================
+
+We state explicit scope boundaries to avoid any overclaim:
+\begin{enumerate}
+  \item \textbf{Finite-lattice scope:} While Theorem~\ref{thm:loop_bound} holds unconditionally on every finite $(2+1)$D $\Ztwo$ lattice of arbitrary size $L_x\times L_y$, our ED benchmarks cover $2\times 2$ through $4\times 3$ open lattices and the $2\times 2$ periodic torus. We make no numerical extrapolation to the thermodynamic critical coupling $g_c^{\infty}$ of the $(2+1)$D $\Ztwo$ gauge transition ($3$D Ising universality class) and no continuum Yang--Mills confinement claim.
+  \item \textbf{Pure $\Ztwo$ gauge theory without dynamical matter:} Adding dynamical $\Ztwo$ matter fields (Fradkin--Shenker gauge--Higgs coupling~\cite{FradkinShenker1979}) introduces string breaking so that Wilson loops obey a perimeter law everywhere and the Fredenhagen--Marcu order parameter replaces $\chi(R,T)$. Note, however, that Theorem~\ref{thm:loop_bound}'s algebraic inequality~\eqref{eq:univ_fid}--\eqref{eq:coh_bound} remains valid verbatim for any gauge-invariant state $|\psi\rangle$ even in the presence of matter, since its proof uses only the algebra $\Minv_\Gamma$.
+  \item \textbf{Lower vs.\ upper bounds on recovery error:} Theorem~\ref{thm:loop_bound} proves a sharp \emph{lower} bound on $\Erec^{\mathrm{alg}}(\Gamma)$ in terms of $\langle W_\Gamma\rangle$, which rules out good recoverability whenever $\langle W_\Gamma\rangle = \Omega(1)$. Conversely, in the confined phase ($\langle W_\Gamma\rangle \ll 1$), total $\Erec^{\mathrm{alg}}(\Gamma)$ can remain larger than $E_{\mathrm{bnd}}$ if the separating buffer $B$ is narrow ($r_y=1$) due to classical electric CMI $I_{\mathrm{cl}}$ (as observed for $3\times 1$ and $4\times 1$ in \Cref{tab:fixed_g}); isolating the Wilson-loop signal therefore requires either $r_y\ge 2$ or measuring $\Delta S_{\mathrm{coh}}(\Gamma)$ directly.
+  \item \textbf{Version-1-to-Version-2 revision ledger:} Version~1's raw $2\times 2$ numbers ($E_0$, $\chi(2,2)$, and $\Erec^{\mathrm{EHS}}(1)\approx 0.37$ at $g=0.5$) are fully reproduced and explained, while three preliminary framings are retired or corrected: (i) v1's truncated-window lock ($\rho=+1$ for both $\chi^{-1}$ and $\Delta^{-1}$ on $g\ge 0.5$) is resolved by extending to $g\in[0.05,2.5]$ and by fixed-coupling geometry sweeps; (ii) v1's heuristic trace-renormalized regularized EHS map is replaced by exact support-projected CPTP Petz maps and the gauge-invariant loop algebra $\Minv_\Gamma$; (iii) v1's unattributed prescription sensitivity is traced to the exact shared-vertex GHZ-4 artifact on $2\times 2$ versus vertex-disjoint decoupling on $3\times 2$.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

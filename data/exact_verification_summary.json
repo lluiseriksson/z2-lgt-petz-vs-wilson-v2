@@ -1,0 +1,94 @@
+{
+  "suite1_plaquette_duality": {
+    "status": "PASS",
+    "lattice_dimensions": {
+      "1x1": {
+        "V": 4,
+        "E": 4,
+        "P": 1
+      },
+      "2x1": {
+        "V": 6,
+        "E": 7,
+        "P": 2
+      },
+      "2x2": {
+        "V": 9,
+        "E": 12,
+        "P": 4
+      },
+      "3x2": {
+        "V": 12,
+        "E": 17,
+        "P": 6
+      },
+      "3x3": {
+        "V": 16,
+        "E": 24,
+        "P": 9
+      },
+      "4x3": {
+        "V": 20,
+        "E": 31,
+        "P": 12
+      }
+    },
+    "gauss_invariant_dim_2x2": 16,
+    "d4_invariance_verified": true,
+    "h6_diag": [
+      "-12*g",
+      "-4*g",
+      "0",
+      "4*g",
+      "4*g",
+      "4*g"
+    ],
+    "wilson_1x1_exact": "(sqrt(16*g**4 + 1) + 1)/(16*g**4 + sqrt(16*g**4 + 1) + 1)"
+  },
+  "suite2_perturbation_and_creutz": {
+    "status": "PASS",
+    "E_sc": [
+      "-12",
+      "0",
+      "-1/2",
+      "0",
+      "1/384",
+      "0",
+      "17/147456"
+    ],
+    "w11_sc": "-17*u**5/98304 - u**3/384 + u/4",
+    "w21_sc": "-151*u**6/14155776 - 47*u**4/18432 + 7*u**2/96",
+    "w22_sc": "-5569*u**6/7077888 + 35*u**4/4608",
+    "creutz_arg_sc": "-2369*u**3/150528 + 5*u/14",
+    "E_wc": [
+      "-4",
+      "0",
+      "-9",
+      "-16",
+      "-115/8"
+    ],
+    "creutz_wc": "v**4/2 + 4*v**3 + 7*v**2/4"
+  },
+  "suite3_prescription_and_shared_vertex": {
+    "status": "PASS",
+    "ghz4_sectors_2x2": 4,
+    "F_ehs_2x2_g0_squared": "1/4",
+    "exact_factorization_3x2_g0": true,
+    "rho_A_dim_3x2": 8,
+    "rho_C_dim_3x2": 8
+  },
+  "suite4_universal_loop_algebra_bounds": {
+    "status": "PASS",
+    "coherence_derivative_identity_verified": true,
+    "lw_ring_2x2_bell_blocks": 8,
+    "lw_ring_2x2_exact_F_petz_g0": "sqrt(2)/2",
+    "lw_ring_2x2_exact_F_petz_sq": "1/2"
+  },
+  "suite5_torus_self_duality": {
+    "status": "PASS",
+    "torus_8x8_charpoly": "-lam**4*(64*g**4*lam**2 - g**2*lam**4 - 512*g**2 + 16*lam**2)/g**2",
+    "kramers_wannier_duality_exact": true,
+    "delta_min_exact": "sqrt(64 - 32*sqrt(2))",
+    "delta_min_minpoly": "d^4 - 128*d^2 + 2048 = 0"
+  }
+}
